@@ -1,0 +1,255 @@
+-- Adapters: one per addon. Each replaces a public function of that addon (never a Blizzard
+-- function, and never a file of theirs) and/or sets that addon's own options to match the mode.
+-- Nothing is copied into their folders, so their updates don't undo this. If an update renames a
+-- function, the hook reports it at login instead of failing quietly.
+local _, ns = ...
+
+local IsLoaded = (C_AddOns and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
+
+-- The file that called the function we replaced (level 1 is this helper, 2 our wrapper).
+local function CallerIs(...)
+    local s = debugstack and debugstack(3, 1, 0) or ""
+    for i = 1, select("#", ...) do
+        if s:find((select(i, ...)), 1, true) then return true end
+    end
+    return false
+end
+
+local A = {}
+ns.adapters = A
+
+-- Altoholic (through DataStore): its tooltips' "merged realms only" option asks DataStore which
+-- realms are connected. Make that mean "same ruleset" and switch Altoholic to it.
+A[#A + 1] = {
+    key = "altoholic", label = "Altoholic", addon = "DataStore",
+    hook = function()
+        local DS = _G.DataStore
+        if not (DS and DS.GetRealmsConnectedWith and DS.GetRealms and DS.GetAccounts) then
+            return false, "DataStore:GetRealmsConnectedWith not found"
+        end
+        DS.GetRealmsConnectedWith = function(self, realm)
+            local out, seen = {}, {}
+            for account in pairs(self:GetAccounts()) do
+                for r in pairs(self:GetRealms(account)) do
+                    if r ~= realm and not seen[r] and ns.SameRuleset(r, realm) then
+                        seen[r] = true
+                        out[#out + 1] = r
+                    end
+                end
+            end
+            return out
+        end
+        return true
+    end,
+    apply = function(mode)
+        local o = _G.Altoholic_Tooltip_Options
+        if type(o) ~= "table" then return end
+        o.ShowAllRealmsCount = false
+        o.ShowMergedRealmsCount = true
+        o.ShowCrossFactionCount = mode ~= "faction"
+    end,
+}
+
+-- Titan Gold: "Merge servers" uses Titan's merged-realm list; make it the same-ruleset realms.
+-- Titan Gold reads that list once when it loads, so a mode change needs a /reload.
+local function TitanRealms()
+    local myRealm = GetRealmName() or ""
+    local mine = ns.me.ruleset or ns.GameRuleset() or ns.ParseRuleset(myRealm)
+    local out, seen = {}, {}
+    local function add(realm)
+        local n = ns.NormRealm(realm)
+        if n ~= "" and not seen[n] then seen[n] = true; out[#out + 1] = n end
+    end
+    add(myRealm)
+    for key in pairs((_G.TitanSettings and TitanSettings.Players) or {}) do
+        local realm = key:match("@(.*)$")
+        if realm and (ns.Mode() == "none" or (mine and ns.RealmRuleset(realm) == mine)) then add(realm) end
+    end
+    return out
+end
+A[#A + 1] = {
+    key = "titangold", label = "Titan Gold", addon = "TitanGold", perChar = true,
+    hook = function()
+        local u = _G.Titan_G and Titan_G.utils
+        if not (u and u.GetMergedRealms) then return false, "Titan_G.utils.GetMergedRealms not found" end
+        u.GetMergedRealms = TitanRealms
+        return true
+    end,
+    apply = function(mode)
+        local p = _G.Titan_G and Titan_G.plugins
+        if not (p and p.SetVar and _G.TitanPluginSettings and TitanPluginSettings.Gold) then return false end
+        p.SetVar("Gold", "AllServers", mode == "none")
+        p.SetVar("Gold", "MergeServers", mode ~= "none")
+        p.SetVar("Gold", "SeparateServers", false)
+        p.SetVar("Gold", "IgnoreFaction", mode ~= "faction")
+    end,
+}
+
+-- Titan Alts: no filter of its own; filter Titan's character list, only for Titan Alts' calls
+-- (Titan's own profile screens keep seeing every character).
+A[#A + 1] = {
+    key = "titanalts", label = "Titan Alts", addon = "TitanAlts",
+    hook = function()
+        local u = _G.Titan_G and Titan_G.utils
+        if not (u and u.PlayerIter) then return false, "Titan_G.utils.PlayerIter not found" end
+        local orig = u.PlayerIter
+        u.PlayerIter = function(...)
+            local it = orig(...)
+            if ns.Mode() == "none" or not CallerIs("TitanAlts") then return it end
+            return function()
+                while true do
+                    local k, v = it()
+                    if k == nil then return nil end
+                    local name, realm = tostring(k):match("^(.+)@(.*)$")
+                    local info = type(v) == "table" and v.Info or {}
+                    if not name or name == ns.me.name
+                        or ns.InScope(ns.RealmRuleset(realm) or ns.CharRuleset(name), info.faction) then
+                        return k, v
+                    end
+                end
+            end
+        end
+        return true
+    end,
+}
+
+-- Syndicator and Baganator already group Forever characters by ruleset; only their options change.
+A[#A + 1] = {
+    key = "syndicator", label = "Syndicator / Baganator", addon = "Syndicator",
+    apply = function(mode)
+        local c = _G.SYNDICATOR_CONFIG
+        if type(c) ~= "table" then return false end
+        c.tooltips_connected_realms_only_2 = mode ~= "none"
+        c.tooltips_faction_only = mode == "faction"
+    end,
+}
+
+-- Bagnon / Bagnonium (BagBrother): on Forever it saves no realm at all, so use the ruleset
+-- AltScope remembers per character. Only tooltips and the gold list are filtered; the bag
+-- window's character picker still lists everyone.
+local function BagOwnerInScope(o)
+    local BB = _G.BagBrother
+    if o == BB.player or o == BB.guild then return true end
+    if o.isguild then return false end
+    local faction = (o.faction == true and "Alliance") or ns.CharFaction(o.name)
+    return ns.InScope(ns.CharRuleset(o.name), faction)
+end
+A[#A + 1] = {
+    key = "bagbrother", label = "Bagnon / Bagnonium", addon = "BagBrother",
+    hook = function()
+        local O = _G.BagBrother and BagBrother.Owners
+        if not (O and O.Iterate) then return false, "BagBrother.Owners:Iterate not found" end
+        local orig = O.Iterate
+        O.Iterate = function(self)
+            if ns.Mode() == "none" or not CallerIs("itemTooltips", "currencyTooltips", "playerMoney") then
+                return orig(self)
+            end
+            local list = {}
+            for _, o in orig(self) do
+                if BagOwnerInScope(o) then list[#list + 1] = o end
+            end
+            return ipairs(list)
+        end
+        return true
+    end,
+}
+
+-- ArkInventory: its "connected realms" check becomes "same ruleset"; its own realm and faction
+-- options do the rest.
+A[#A + 1] = {
+    key = "arkinventory", label = "ArkInventory", addon = "ArkInventory",
+    hook = function()
+        local AI = _G.ArkInventory
+        if not (AI and AI.IsConnectedRealm) then return false, "ArkInventory.IsConnectedRealm not found" end
+        local orig = AI.IsConnectedRealm
+        AI.IsConnectedRealm = function(a, b)
+            if ns.Mode() == "none" then return orig(a, b) end
+            return ns.SameRuleset(a, b)
+        end
+        return true
+    end,
+    apply = function(mode)
+        local t = _G.ArkInventory and ArkInventory.db and ArkInventory.db.option
+            and ArkInventory.db.option.tooltip
+        if not t then return false end
+        for _, k in ipairs({ "itemcount", "money" }) do
+            if type(t[k]) == "table" then
+                t[k].realm = mode ~= "none"
+                t[k].crossrealm = true
+                t[k].faction = mode == "faction"
+            end
+        end
+    end,
+}
+
+-- Shown in status only.
+A[#A + 1] = { key = "tsm", label = "TradeSkillMaster", addon = "TradeSkillMaster",
+    note = "already counts only the same ruleset and faction" }
+A[#A + 1] = { key = "accountant", label = "Accountant Classic", addon = "Accountant_Classic",
+    note = "not adapted: use its own Server and Faction dropdowns" }
+
+function ns.HookAll()
+    for _, a in ipairs(A) do
+        if a.hook and not a.hooked and IsLoaded(a.addon) then
+            local ok, hooked, why = pcall(a.hook)
+            a.hooked = ok and hooked or false
+            a.problem = (not ok and tostring(hooked)) or (not hooked and why) or nil
+        end
+    end
+end
+
+-- Apply each addon's options once per mode (per character for per-character settings), so a
+-- setting you change in that addon afterwards stays until you pick a mode again.
+function ns.ApplyAll(force)
+    local mode = ns.Mode()
+    local mine = ns.me.name and AltScopeDB.chars[ns.me.name]
+    for _, a in ipairs(A) do
+        if a.apply and IsLoaded(a.addon) then
+            local store = a.perChar and mine or AltScopeDB
+            if store then
+                store.applied = store.applied or {}
+                if force or store.applied[a.key] ~= mode then
+                    local ok, res = pcall(a.apply, mode)
+                    if ok and res ~= false then
+                        store.applied[a.key] = mode
+                        ns.Log("verbose", a.label .. ": options set for " .. ns.MODE_TEXT[mode])
+                    elseif not ok then
+                        a.problem = tostring(res)
+                    end
+                end
+            end
+        end
+    end
+end
+
+function ns.Status(a)
+    if not IsLoaded(a.addon) then return "not loaded" end
+    if a.problem then return "|cffff5555problem:|r " .. a.problem end
+    if a.note then return a.note end
+    if a.hook and not a.hooked then return "|cffff5555not hooked|r" end
+    return "|cff55ff55ok|r"
+end
+
+ns.HookAll() -- the adapted addons are OptionalDeps, so they're loaded already
+
+local hookWarned
+function ns.OnLogin()
+    ns.HookAll()
+    local ev = CreateFrame("Frame")
+    ev:RegisterEvent("PLAYER_ENTERING_WORLD")
+    ev:SetScript("OnEvent", function(self)
+        self:UnregisterAllEvents()
+        -- Titan loads its per-character settings around now; give it a moment.
+        C_Timer.After(3, function()
+            ns.ApplyAll(false)
+            if hookWarned then return end
+            hookWarned = true
+            for _, a in ipairs(A) do
+                if a.problem then
+                    ns.Print("|cffff5555" .. a.label .. " changed and AltScope can't adapt it:|r "
+                        .. a.problem .. ". /altscope status shows the rest.")
+                end
+            end
+        end)
+    end)
+end
