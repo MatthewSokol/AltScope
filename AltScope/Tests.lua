@@ -1,11 +1,12 @@
--- Self-tests (/altscope test). They never change settings or saved data.
+-- Self-tests (/altscope test, and quietly at login for the test journal). They never change settings
+-- or saved data. Returns the passed and failed counts.
 local _, ns = ...
 
-function ns.RunTests()
+function ns.RunTests(quiet)
     local pass, fail = 0, 0
     local function check(name, got, want)
         if got == want then pass = pass + 1
-        else fail = fail + 1; ns.Print("|cffff5555FAIL|r " .. name .. ": got " .. tostring(got) .. ", want " .. tostring(want)) end
+        else fail = fail + 1; if not quiet then ns.Print("|cffff5555FAIL|r " .. name .. ": got " .. tostring(got) .. ", want " .. tostring(want)) end end
     end
 
     check("parse PvE", ns.ParseRuleset("Testrealm 3 PvE"), "PvE")
@@ -34,6 +35,6 @@ function ns.RunTests()
     check("client: C_GameRules", type(C_GameRules), "table")
     check("client: game ruleset", ns.GameRuleset() ~= nil, true)
 
-    ns.Print(string.format("Self-tests: %d passed, %d failed", pass, fail))
-    return fail == 0
+    if not quiet then ns.Print(string.format("Self-tests: %d passed, %d failed", pass, fail)) end
+    return pass, fail
 end

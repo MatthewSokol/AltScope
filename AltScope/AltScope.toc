@@ -10,6 +10,7 @@
 ## X-License: MIT
 
 Core.lua
+Journal.lua
 Adapters.lua
 Options.lua
 Tests.lua

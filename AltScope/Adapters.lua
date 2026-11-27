@@ -28,15 +28,16 @@ A[#A + 1] = {
             return false, "DataStore:GetRealmsConnectedWith not found"
         end
         DS.GetRealmsConnectedWith = function(self, realm)
-            local out, seen = {}, {}
+            local out, seen, left = {}, {}, 0
             for account in pairs(self:GetAccounts()) do
                 for r in pairs(self:GetRealms(account)) do
-                    if r ~= realm and not seen[r] and ns.SameRuleset(r, realm) then
+                    if r ~= realm and not seen[r] then
                         seen[r] = true
-                        out[#out + 1] = r
+                        if ns.SameRuleset(r, realm) then out[#out + 1] = r else left = left + 1 end
                     end
                 end
             end
+            if left > 0 then ns.JournalOnce("acc-altoholic-filter", true, left .. " realms left out") end
             return out
         end
         return true
@@ -65,6 +66,7 @@ local function TitanRealms()
         local realm = key:match("@(.*)$")
         if realm and (ns.Mode() == "none" or (mine and ns.RealmRuleset(realm) == mine)) then add(realm) end
     end
+    ns.JournalOnce("acc-titangold-realms", true, #out .. " realms")
     return out
 end
 A[#A + 1] = {
@@ -106,6 +108,7 @@ A[#A + 1] = {
                         or ns.InScope(ns.RealmRuleset(realm) or ns.CharRuleset(name), info.faction) then
                         return k, v
                     end
+                    ns.JournalOnce("acc-titanalts-filter", true)
                 end
             end
         end
@@ -144,10 +147,11 @@ A[#A + 1] = {
             if ns.Mode() == "none" or not CallerIs("itemTooltips", "currencyTooltips", "playerMoney") then
                 return orig(self)
             end
-            local list = {}
+            local list, left = {}, 0
             for _, o in orig(self) do
-                if BagOwnerInScope(o) then list[#list + 1] = o end
+                if BagOwnerInScope(o) then list[#list + 1] = o else left = left + 1 end
             end
+            if left > 0 then ns.JournalOnce("acc-bagbrother-filter", true, left .. " left out") end
             return ipairs(list)
         end
         return true
@@ -164,7 +168,9 @@ A[#A + 1] = {
         local orig = AI.IsConnectedRealm
         AI.IsConnectedRealm = function(a, b)
             if ns.Mode() == "none" then return orig(a, b) end
-            return ns.SameRuleset(a, b)
+            local same = ns.SameRuleset(a, b)
+            if not same and orig(a, b) then ns.JournalOnce("acc-ark-filter", true) end
+            return same
         end
         return true
     end,

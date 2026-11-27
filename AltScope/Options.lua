@@ -106,7 +106,10 @@ local function BuildPanel()
         if logDD then UIDropDownMenu_SetText(logDD, ns.ChatLevel():sub(1, 1):upper() .. ns.ChatLevel():sub(2)) end
         status:SetText(table.concat(StatusLines(), "\n") .. "\n\nA mode change takes effect after /reload.")
     end
-    f:SetScript("OnShow", ns.RefreshOptions)
+    f:SetScript("OnShow", function()
+        ns.RefreshOptions()
+        ns.JournalOnce("acc-settings", true)
+    end)
     f:Hide()
     return f
 end
