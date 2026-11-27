@@ -5,3 +5,4 @@
 ### Added
 - Three modes for which alts other addons count: every character, the same ruleset, or the same ruleset and faction (`/altscope mode`, settings window).
 - Adapters for Altoholic, Titan Gold, Titan Alts, Bagnon/Bagnonium, ArkInventory and Syndicator/Baganator.
+- A test journal and release gate (`tools/release-check.js`), so in-game test steps can be checked from saved data.

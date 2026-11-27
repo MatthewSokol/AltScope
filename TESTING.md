@@ -1,0 +1,93 @@
+# Release testing checklist
+
+A standing checklist, like a CI pipeline: each stage is a gate, and nothing ships unless every gate is green
+on the **same build**. Each unit of work adds its own group under 2.2 when it starts, so this always holds
+everything the next release needs tested.
+
+**Waiting since the last release** (none yet: the first will be 0.1.0): **1 change, 17 rows** (under 2.2).
+
+**Build under test:** `<commit>` (`git describe --tags`), stamped `<date>`. A fix sends the build back to
+stage 1: restamp it, untick stage 1, the smoke rows and every row the fix touches.
+
+## Who runs and ticks a row
+
+Every row starts with an outline id, so you can say "2.2.1.3 is in trouble".
+
+- **`auto executed · <trigger>`**: Claude runs the row as soon as the trigger is met, and ticks it when it succeeds.
+- **`auto validated`**: AltScope's test journal (`AltScopeDB.journal`, read by `node tools/release-check.js`) or a script proves the row, named by its journal id. Only Claude ticks it. If the proof fails or can't run, you can **Override** it with a note, and it ships as a known issue.
+- **Untagged:** your rows, because they need eyes in game.
+
+Standing rows (1, 2.1, 2.3, 3) stay across releases; unit groups under 2.2 come and go. Test environments
+use wow-mod-dev's `wow-env.js` (`<env>` below) and need the game closed.
+
+## Problems are failed tests
+
+Write down anything wrong on its row. Claude triages every open problem when you finish a pass: it **blocks
+the release** by default (a Fix row for Claude, Re-test rows for you), is **deferred** only on your word, or
+the row's text was wrong and gets fixed. The gate needs **zero open problems**.
+
+<details open>
+<summary><b>1 Stage 1: automated</b> · 0 / 3</summary>
+
+- [ ] 1.1 `pipeline.js loop` passes (bracket and pipe checks, `node tools/test.js`, install, installed copy verified) `auto executed · after each change` `auto validated`
+- [ ] 1.2 `## Interface: 16001` still matches the client (`/dump (select(4, GetBuildInfo()))`)
+- [ ] 1.3 Nothing in this release crosses Blizzard's add-on rules: AltScope only filters what other addons show, and replaces no Blizzard function `auto executed · before smoke`
+
+</details>
+
+<details open>
+<summary><b>2.1 Stage 2: smoke (<code>_forever_</code>)</b> · 0 / 7</summary>
+
+- [ ] 2.1.1 `<env> snapshot pre-smoke` `auto executed · game closed`
+- [ ] 2.1.2 Clean install: `<env> profile clean --addon AltScope --addon !BugGrabber`; full restart; log in: no Lua errors, self-tests pass (`smoke-selftest`) `auto validated`
+- [ ] 2.1.3 Every loaded adapter hooks and applies, and no red warning shows at login (`smoke-hooks`) `auto validated`
+- [ ] 2.1.4 Without dev addons: `<env> profile disable !Mechanic Mechanic`; log in; no errors `auto validated`
+- [ ] 2.1.5 With no other addons: `<env> profile only AltScope !BugGrabber BugSack`; log in; `/altscope status` shows every adapter "not loaded", no errors `auto validated`
+- [ ] 2.1.6 Upgrade: `<env> profile upgrade --addon AltScope --from v<last release>`; the mode and known characters are kept (skip before the first release)
+- [ ] 2.1.7 `<env> restore --client _forever_` `auto executed · after the user says the pass is done`
+
+</details>
+
+<details open>
+<summary><b>2.2 Stage 2: acceptance (<code>_forever_</code>)</b> · 0 / 17</summary>
+
+<details open>
+<summary><b>2.2.1 First version: rulesets and factions for alt addons (#3, #1, #2, #4)</b> · 0 / 17</summary>
+
+- [ ] 2.2.1.1 Log in on a PvE character: `/altscope status` shows "Same ruleset", your ruleset and faction, and the characters known per ruleset (`acc-login-pve`, `acc-mode-ruleset`) `auto validated`
+- [ ] 2.2.1.2 `/altscope test` ends with "0 failed"
+- [ ] 2.2.1.3 Hover an item a PvP alt also has: Altoholic's count leaves the PvP alt out (`acc-altoholic-filter`) `auto validated`
+- [ ] 2.2.1.4 The same hover: Bagnon's count leaves the PvP alt out (`acc-bagbrother-filter`) `auto validated`
+- [ ] 2.2.1.5 The same hover with ArkInventory, if you use it: the PvP alt is left out (`acc-ark-filter`) `auto validated`
+- [ ] 2.2.1.6 Titan Gold's tooltip lists PvE characters of both factions and no PvP ones (`acc-titangold-realms`) `auto validated`
+- [ ] 2.2.1.7 Titan Alts lists only PvE characters (`acc-titanalts-filter`) `auto validated`
+- [ ] 2.2.1.8 Syndicator/Baganator tooltips still leave other rulesets out, as before
+- [ ] 2.2.1.9 `/altscope mode faction`, `/reload`: Titan Gold and the tooltips show only same-faction PvE characters (`acc-mode-faction`) `auto validated`
+- [ ] 2.2.1.10 `/altscope mode none`, `/reload`: every character is back everywhere (`acc-mode-none`) `auto validated`
+- [ ] 2.2.1.11 `/altscope mode ruleset`, `/reload`: back to the default
+- [ ] 2.2.1.12 Log in on a PvP character: Titan Gold and the tooltips show only PvP characters (`acc-login-pvp`) `auto validated`
+- [ ] 2.2.1.13 A second character's first login switches its Titan Gold settings to the mode by itself
+- [ ] 2.2.1.14 `/altscope settings` opens the window: mode dropdown with a tooltip per choice, chat-log dropdown, status lines (`acc-settings`) `auto validated`
+- [ ] 2.2.1.15 `/altscope options` and `/ascope settings` open the same window; Escape closes it
+- [ ] 2.2.1.16 Changing a setting inside Altoholic or Titan Gold afterwards sticks until you pick a mode again
+- [ ] 2.2.1.17 `/altscope log off`, then `/altscope log basic`: the reply confirms each, and the setting survives `/reload`
+
+</details>
+</details>
+
+<details open>
+<summary><b>2.3 Stage 2: gate</b> · 0 / 2</summary>
+
+- [ ] 2.3.1 Gate: `node tools/release-check.js` is GREEN `auto executed · when the game exits` `auto validated`
+- [ ] 2.3.2 No row is still flagged as a Problem `auto validated`
+
+</details>
+
+<details open>
+<summary><b>3 Stage 3: release</b> · 0 / 3</summary>
+
+- [ ] 3.1 Release zip built from the tag; `<env> profile zip dist\AltScope-<version>.zip`; log in once; self-tests pass `auto validated`
+- [ ] 3.2 `<env> restore --client _forever_` `auto executed · after the zip test`
+- [ ] 3.3 Push the tag and upload (`.devroutine/pipeline.json` deploy steps)
+
+</details>

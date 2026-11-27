@@ -14,7 +14,9 @@
       "node \"{skills}/wow-mod-dev/scripts/check-brackets.js\" AltScope",
       "node tools/pipes.js AltScope"
     ],
-    "test": [],
+    "test": [
+      "node tools/test.js"
+    ],
     "tryout": [
       "node \"{skills}/wow-mod-dev/scripts/install.js\" AltScope"
     ],
@@ -23,7 +25,8 @@
     ],
     "changeTests": [
       "node \"{skills}/wow-mod-dev/scripts/check-brackets.js\" AltScope",
-      "node tools/pipes.js AltScope"
+      "node tools/pipes.js AltScope",
+      "node tools/test.js"
     ],
     "package": [],
     "verifyPackage": []
