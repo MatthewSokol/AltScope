@@ -1,0 +1,15 @@
+## Interface: 16001
+## Title: AltScope
+## Notes: Alt gold and item counts only from characters you can trade with: same ruleset (PvE/PvP), optionally same faction. Adapts Altoholic, Titan Gold, Titan Alts, Bagnon, ArkInventory and Syndicator.
+## Author: MatthewSokol
+## Version: @project-version@
+## OptionalDeps: Titan, DataStore, Syndicator, BagBrother, ArkInventory
+## SavedVariables: AltScopeDB
+## IconTexture: Interface\Icons\INV_Misc_Coin_02
+## X-Website: https://github.com/MatthewSokol/AltScope
+## X-License: MIT
+
+Core.lua
+Adapters.lua
+Options.lua
+Tests.lua
