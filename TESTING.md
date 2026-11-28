@@ -54,18 +54,18 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 <details open>
 <summary><b>2.2.1 First version: rulesets and factions for alt addons (#3, #1, #2, #4)</b> · 0 / 18</summary>
 
-- [ ] 2.2.1.1 Log in on a PvE character: `/altscope status` shows "Same ruleset", your ruleset and faction, and the characters known per ruleset (`acc-login-pve`, `acc-mode-ruleset`) `auto validated`
+- [ ] 2.2.1.1 Log in on a PvE character: `/altscope status` shows "Same ruleset and faction", your ruleset and faction, and the characters known per ruleset (`acc-login-pve`, `acc-mode-faction`) `auto validated`
 - [ ] 2.2.1.2 `/altscope test` ends with "0 failed"
 - [ ] 2.2.1.3 Hover an item a PvP alt also has: Altoholic's count leaves the PvP alt out (`acc-altoholic-filter`) `auto validated`
 - [ ] 2.2.1.4 The same hover: Bagnon's count leaves the PvP alt out (`acc-bagbrother-filter`) `auto validated`
 - [ ] 2.2.1.5 The same hover with ArkInventory, if you use it: the PvP alt is left out (`acc-ark-filter`) `auto validated`
-- [ ] 2.2.1.6 Titan Gold's tooltip lists PvE characters of both factions and no PvP ones (`acc-titangold-realms`) `auto validated`
-- [ ] 2.2.1.7 Titan Alts lists only PvE characters (`acc-titanalts-filter`) `auto validated`
+- [ ] 2.2.1.6 Titan Gold's tooltip lists only PvE characters of your faction (`acc-titangold-realms`) `auto validated`
+- [ ] 2.2.1.7 Titan Alts lists only PvE characters of your faction (`acc-titanalts-filter`) `auto validated`
 - [ ] 2.2.1.8 Syndicator/Baganator tooltips still leave other rulesets out, as before
-- [ ] 2.2.1.9 `/altscope mode faction`, `/reload`: Titan Gold and the tooltips show only same-faction PvE characters (`acc-mode-faction`) `auto validated`
+- [ ] 2.2.1.9 `/altscope mode ruleset`, `/reload`: Titan Gold, ForeverPlus and the tooltips show PvE characters of both factions (`acc-mode-ruleset`) `auto validated`
 - [ ] 2.2.1.10 `/altscope mode none`, `/reload`: every character is back everywhere (`acc-mode-none`) `auto validated`
-- [ ] 2.2.1.11 `/altscope mode ruleset`, `/reload`: back to the default
-- [ ] 2.2.1.12 Log in on a PvP character: Titan Gold and the tooltips show only PvP characters (`acc-login-pvp`) `auto validated`
+- [ ] 2.2.1.11 `/altscope mode faction`, `/reload`: back to the default
+- [ ] 2.2.1.12 Log in on a PvP character: Titan Gold and the tooltips show only PvP characters of your faction (`acc-login-pvp`) `auto validated`
 - [ ] 2.2.1.13 A second character's first login switches its Titan Gold settings to the mode by itself
 - [ ] 2.2.1.14 `/altscope settings` opens the window: mode dropdown with a tooltip per choice, chat-log dropdown, status lines (`acc-settings`) `auto validated`
 - [ ] 2.2.1.15 `/altscope options` and `/ascope settings` open the same window; Escape closes it

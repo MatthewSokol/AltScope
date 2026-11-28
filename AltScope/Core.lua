@@ -86,7 +86,7 @@ function ns.CharFaction(name)
 end
 
 ns.me = {} -- name, ruleset, faction, realm of the character you're playing (set at login)
-function ns.Mode() return (AltScopeDB and AltScopeDB.mode) or "ruleset" end
+function ns.Mode() return (AltScopeDB and AltScopeDB.mode) or "faction" end
 
 -- The one question every adapter asks. Unknown rulesets are left out unless the mode is "none".
 function ns.InScope(ruleset, faction)

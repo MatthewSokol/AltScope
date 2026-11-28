@@ -7,8 +7,8 @@ A WoW **Forever** addon. Your alt addons (Altoholic, Titan Gold, Bagnon, ArkInve
 | Mode | Counts |
 |---|---|
 | Every character | everything, as the addons do on their own |
-| Same ruleset (default) | characters on the same ruleset (PvE or PvP), both factions |
-| Same ruleset and faction | same ruleset and same faction |
+| Same ruleset | characters on the same ruleset (PvE or PvP), both factions |
+| Same ruleset and faction (default) | same ruleset and same faction |
 
 Pick one in the settings window (`/altscope settings`) or with `/altscope mode none|ruleset|faction`, then `/reload`.
 
