@@ -72,7 +72,7 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 - [ ] 2.2.1.16 Changing a setting inside Altoholic or Titan Gold afterwards sticks until you pick a mode again
 - [ ] 2.2.1.17 `/altscope log off`, then `/altscope log basic`: the reply confirms each, and the setting survives `/reload`
 - [ ] 2.2.1.18 Hover the ForeverPlus info bar's gold: only characters in scope are listed (Every character mode lists them all)
-- [ ] 2.2.1.19 ArkInventory bag window, Switch Character: every character is listed, under a header per ruleset and faction, yours first (`acc-ark-switch`) `auto validated`
+- [ ] 2.2.1.19 ArkInventory bag window, Switch Character: your ruleset and faction are listed at the top; each other group is one line ("PvE - Alliance (12)") that opens its characters on hover, and clicking one switches to it (`acc-ark-switch`) `auto validated`
 
 </details>
 </details>
