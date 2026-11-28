@@ -24,6 +24,7 @@ AltScope never edits another addon's files. It replaces a few of their public fu
 | Bagnon / Bagnonium | tooltip counts and the gold list are filtered (the bag window's character picker still lists everyone) |
 | ArkInventory | its "connected realms" check means the same ruleset; realm and faction options follow the mode |
 | Syndicator / Baganator | their "connected realms only" and "faction only" options follow the mode |
+| ForeverPlus | its info bar's gold scope follows the mode, and characters not counted are left out of the list |
 | TradeSkillMaster | nothing to do: it already counts only the same ruleset and faction |
 | Accountant Classic | not adapted; use its own Server and Faction dropdowns |
 

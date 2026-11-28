@@ -4,7 +4,7 @@ A standing checklist, like a CI pipeline: each stage is a gate, and nothing ship
 on the **same build**. Each unit of work adds its own group under 2.2 when it starts, so this always holds
 everything the next release needs tested.
 
-**Waiting since the last release** (none yet: the first will be 0.1.0): **1 change, 17 rows** (under 2.2).
+**Waiting since the last release** (none yet: the first will be 0.1.0): **1 change, 18 rows** (under 2.2).
 
 **Build under test:** `<commit>` (`git describe --tags`), stamped `<date>`. A fix sends the build back to
 stage 1: restamp it, untick stage 1, the smoke rows and every row the fix touches.
@@ -49,10 +49,10 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 </details>
 
 <details open>
-<summary><b>2.2 Stage 2: acceptance (<code>_forever_</code>)</b> · 0 / 17</summary>
+<summary><b>2.2 Stage 2: acceptance (<code>_forever_</code>)</b> · 0 / 18</summary>
 
 <details open>
-<summary><b>2.2.1 First version: rulesets and factions for alt addons (#3, #1, #2, #4)</b> · 0 / 17</summary>
+<summary><b>2.2.1 First version: rulesets and factions for alt addons (#3, #1, #2, #4)</b> · 0 / 18</summary>
 
 - [ ] 2.2.1.1 Log in on a PvE character: `/altscope status` shows "Same ruleset", your ruleset and faction, and the characters known per ruleset (`acc-login-pve`, `acc-mode-ruleset`) `auto validated`
 - [ ] 2.2.1.2 `/altscope test` ends with "0 failed"
@@ -71,6 +71,7 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 - [ ] 2.2.1.15 `/altscope options` and `/ascope settings` open the same window; Escape closes it
 - [ ] 2.2.1.16 Changing a setting inside Altoholic or Titan Gold afterwards sticks until you pick a mode again
 - [ ] 2.2.1.17 `/altscope log off`, then `/altscope log basic`: the reply confirms each, and the setting survives `/reload`
+- [ ] 2.2.1.18 Hover the ForeverPlus info bar's gold: only characters in scope are listed (Every character mode lists them all)
 
 </details>
 </details>

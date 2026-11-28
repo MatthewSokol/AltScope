@@ -188,6 +188,19 @@ A[#A + 1] = {
     end,
 }
 
+-- ForeverPlus: its info bar's gold list has its own scope ("all", "ruleset", "faction") and an
+-- option to leave the characters not counted out of the list rather than graying them out.
+A[#A + 1] = {
+    key = "foreverplus", label = "ForeverPlus gold", addon = "ForeverPlus",
+    apply = function(mode)
+        local FP = _G.ForeverPlus
+        local db = FP and FP.modules and FP.modules.InfoBar and FP.modules.InfoBar.db
+        if type(db) ~= "table" then return false end
+        db.goldScope = mode == "none" and "all" or mode
+        db.goldHideOthers = mode ~= "none"
+    end,
+}
+
 -- Shown in status only.
 A[#A + 1] = { key = "tsm", label = "TradeSkillMaster", addon = "TradeSkillMaster",
     note = "already counts only the same ruleset and faction" }
