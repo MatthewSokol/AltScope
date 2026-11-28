@@ -33,6 +33,7 @@ const STEPS = {
   "acc-titanalts-filter": { text: "Titan Alts left an out-of-scope alt out" },
   "acc-bagbrother-filter": { text: "Bagnon left an out-of-scope character out of a count" },
   "acc-ark-filter": { text: "ArkInventory treated an other-ruleset realm as not connected" },
+  "acc-ark-switch": { text: "ArkInventory's Switch Character menu was grouped by ruleset and faction" },
 };
 
 const argv = process.argv.slice(2);

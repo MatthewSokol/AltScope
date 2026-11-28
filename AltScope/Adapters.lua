@@ -158,6 +158,68 @@ A[#A + 1] = {
     end,
 }
 
+-- ArkInventory's "Switch Character" menu lists the characters saved on your realm, and on Forever
+-- it saved a blank realm for most of them, so every ruleset and faction lands in one list. List
+-- them all, grouped by ruleset and faction, yours first. Its submenus stay its own.
+local function ArkGroupOrder(a, b)
+    local function rank(g)
+        if g.rs == ns.me.ruleset then return g.faction == ns.me.faction and 1 or 2 end
+        return g.rs == "?" and 4 or 3
+    end
+    if rank(a) ~= rank(b) then return rank(a) < rank(b) end
+    return a.label < b.label
+end
+local function ArkSwitchMenu(orig)
+    return function(offset, level, value, frame)
+        local AI = _G.ArkInventory
+        local ok, loc_id = pcall(function() return frame:GetParent():GetParent().ARK_Data.loc_id end)
+        local where = ok and AI.Global.Location[loc_id]
+        if ns.Mode() == "none" or level ~= 1 + offset or not where or where.isAccount
+            or loc_id == AI.Const.Location.Vault then
+            return orig(offset, level, value, frame)
+        end
+        local me = AI.Codex.GetLocation(loc_id).player.data.info
+        local byKey, groups, otherAccounts = {}, {}, false
+        for _, tp in AI.spairs(AI.db.player.data, function(a, b) return a < b end) do
+            local i = tp.info
+            if i.account_id ~= me.account_id then
+                local acct = AI.db.account.data[i.account_id]
+                if acct and acct.used == "Y" then otherAccounts = true end
+            elseif tp.location[loc_id] and tp.location[loc_id].slot_count ~= 0 then
+                local rs = ns.CharRuleset(((i.name or ""):gsub("%-", " "))) or ns.RealmRuleset(i.realm) or "?"
+                local key = rs .. ":" .. tostring(i.faction)
+                local g = byKey[key]
+                if not g then
+                    g = { rs = rs, faction = i.faction, list = {},
+                        label = (rs == "?" and "Unknown ruleset" or rs) .. " - " .. (i.faction_local or i.faction or "?") }
+                    byKey[key] = g
+                    groups[#groups + 1] = g
+                end
+                g.list[#g.list + 1] = i
+            end
+        end
+        table.sort(groups, ArkGroupOrder)
+        local D = AI.Lib.Dewdrop
+        local button = AI.Const.ButtonData[AI.ENUM.BUTTONID.SwitchCharacter]
+        D:AddLine("icon", button.Texture, "text", button.Name, "isTitle", true)
+        for _, g in ipairs(groups) do
+            D:AddLine()
+            D:AddLine("text", g.label, "isTitle", true)
+            for _, i in ipairs(g.list) do
+                D:AddLine("text", AI.DisplayName4(i, me.faction), "isRadio", true,
+                    "checked", me.player_id == i.player_id, "closeWhenClicked", true,
+                    "func", function() AI.Frame_Main_Show(loc_id, i.player_id) end,
+                    "hasArrow", true, "value", string.format("SWITCH_CHARACTER_ERASE_%s", i.player_id))
+            end
+        end
+        if otherAccounts then
+            D:AddLine()
+            D:AddLine("text", AI.Localise["ACCOUNT"], "hasArrow", true, "value", "SWITCH_ACCOUNT")
+        end
+        ns.JournalOnce("acc-ark-switch", true, #groups .. " groups")
+    end
+end
+
 -- ArkInventory: its "connected realms" check becomes "same ruleset"; its own realm and faction
 -- options do the rest.
 A[#A + 1] = {
@@ -172,6 +234,8 @@ A[#A + 1] = {
             if not same and orig(a, b) then ns.JournalOnce("acc-ark-filter", true) end
             return same
         end
+        if not AI.MenuSwitchCharacter then return false, "ArkInventory.MenuSwitchCharacter not found" end
+        AI.MenuSwitchCharacter = ArkSwitchMenu(AI.MenuSwitchCharacter)
         return true
     end,
     apply = function(mode)
