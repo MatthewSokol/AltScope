@@ -29,6 +29,7 @@ const STEPS = {
   "acc-login-pvp": { text: "Logged in on a PvP character", required: true },
   "acc-settings": { text: "The settings window opened", required: true },
   "acc-altoholic-filter": { text: "Altoholic left other-ruleset realms out of a tooltip" },
+  "acc-altoholic-chars": { text: "Altoholic's tooltip left out characters saved under a realm of the wrong ruleset or faction" },
   "acc-titangold-realms": { text: "Titan Gold asked AltScope for its realm list" },
   "acc-titanalts-filter": { text: "Titan Alts left an out-of-scope alt out" },
   "acc-bagbrother-filter": { text: "Bagnon left an out-of-scope character out of a count" },

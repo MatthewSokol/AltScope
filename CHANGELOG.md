@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- Altoholic's tooltip no longer counts characters of another ruleset or faction that DataStore saved under a blank realm name.
+
 ## [0.1.0] - 2026-11-29
 
 ### Added
