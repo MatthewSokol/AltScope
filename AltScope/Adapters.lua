@@ -21,7 +21,7 @@ ns.adapters = A
 -- Altoholic (through DataStore): its tooltips' "merged realms only" option asks DataStore which
 -- realms are connected. Make that mean "same ruleset" and switch Altoholic to it.
 A[#A + 1] = {
-    key = "altoholic", label = "Altoholic", addon = "DataStore",
+    key = "altoholic", label = "Altoholic", addon = "DataStore", display = "Altoholic",
     hook = function()
         local DS = _G.DataStore
         if not (DS and DS.GetRealmsConnectedWith and DS.GetRealms and DS.GetAccounts) then
@@ -287,7 +287,7 @@ A[#A + 1] = {
 -- Shown in status only.
 A[#A + 1] = { key = "tsm", label = "TradeSkillMaster", addon = "TradeSkillMaster",
     note = "already counts only the same ruleset and faction" }
-A[#A + 1] = { key = "accountant", label = "Accountant Classic", addon = "Accountant_Classic",
+A[#A + 1] = { key = "accountant", label = "Accountant Classic", addon = "Accountant_Classic", unsupported = true,
     note = "not adapted: use its own Server and Faction dropdowns" }
 
 function ns.HookAll()

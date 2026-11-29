@@ -13,13 +13,49 @@ local function Counts()
     return total, table.concat(parts, ", ")
 end
 
-local function StatusLines()
+-- The supported addons, the same way as the author's other addons show theirs: green with the
+-- addon's own icon and a check when it's loaded and adapted, white with its icon when it's installed
+-- but turned off, gray with a gray dot when it isn't installed, red when AltScope can't adapt it.
+local CHECK, NO_ICON, MISSING = "Interface\\RaidFrame\\ReadyCheck-Ready", "Interface\\Icons\\INV_Misc_QuestionMark",
+    "Interface\\COMMON\\Indicator-Gray"
+local function Tex(path) return "|T" .. path .. ":16:16|t" end
+local GetMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+local IsLoaded = (C_AddOns and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
+local function Meta(folder, key)
+    if not GetMeta then return nil end
+    local ok, value = pcall(GetMeta, folder, key)
+    return ok and value ~= "" and value or nil
+end
+function ns.SupportedLines()
+    local out = {}
+    for _, a in ipairs(ns.adapters) do
+        if not a.unsupported then
+            local folder = a.display or a.addon
+            local icon = Meta(folder, "IconTexture") or NO_ICON
+            local note = a.note and (" |cffbbbbbb- " .. a.note .. "|r") or ""
+            if IsLoaded(folder) and (a.problem or (a.hook and IsLoaded(a.addon) and not a.hooked)) then
+                out[#out + 1] = Tex(icon) .. " |cffff5555" .. a.label .. "|r - " .. ns.Status(a)
+            elseif IsLoaded(folder) then
+                out[#out + 1] = Tex(icon) .. " |cff33ff99" .. a.label .. "|r " .. Tex(CHECK) .. note
+            elseif Meta(folder, "Title") then
+                out[#out + 1] = Tex(icon) .. " " .. a.label .. " |cffbbbbbb(installed, turned off)|r"
+            else
+                out[#out + 1] = Tex(MISSING) .. " |cffbbbbbb" .. a.label .. "|r"
+            end
+        end
+    end
+    return out
+end
+
+local function StatusLines(withAdapters)
     local lines = {}
     lines[#lines + 1] = "Mode: |cffffff00" .. ns.MODE_TEXT[ns.Mode()] .. "|r (you: "
         .. tostring(ns.me.ruleset) .. ", " .. tostring(ns.me.faction) .. ")"
     local total, split = Counts()
     lines[#lines + 1] = "Characters known: " .. total .. (split ~= "" and (" (" .. split .. ")") or "")
-    for _, a in ipairs(ns.adapters) do lines[#lines + 1] = a.label .. ": " .. ns.Status(a) end
+    if withAdapters then
+        for _, a in ipairs(ns.adapters) do lines[#lines + 1] = a.label .. ": " .. ns.Status(a) end
+    end
     return lines
 end
 
@@ -60,7 +96,7 @@ local function BuildPanel()
                 edgeSize = 32, insets = { left = 8, right = 8, top = 8, bottom = 8 } })
         end
     end
-    f:SetSize(360, 330)
+    f:SetSize(380, 470)
     f:SetPoint("CENTER")
     f:SetFrameStrata("DIALOG")
     f:EnableMouse(true)
@@ -97,14 +133,16 @@ local function BuildPanel()
 
     local status = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     status:SetPoint("TOPLEFT", 16, -144)
-    status:SetWidth(328)
+    status:SetWidth(348)
     status:SetJustifyH("LEFT")
     status:SetSpacing(3)
 
     function ns.RefreshOptions()
         if modeDD then UIDropDownMenu_SetText(modeDD, ns.MODE_TEXT[ns.Mode()]) end
         if logDD then UIDropDownMenu_SetText(logDD, ns.ChatLevel():sub(1, 1):upper() .. ns.ChatLevel():sub(2)) end
-        status:SetText(table.concat(StatusLines(), "\n") .. "\n\nA mode change takes effect after /reload.")
+        status:SetText(table.concat(StatusLines(), "\n") .. "\nA mode change takes effect after /reload.\n\n"
+            .. "|cffffd100Supported addons|r\n" .. table.concat(ns.SupportedLines(), "\n"))
+        ns.JournalOnce("acc-supported", true, #ns.SupportedLines() .. " addons")
     end
     f:SetScript("OnShow", function()
         ns.RefreshOptions()
@@ -123,6 +161,7 @@ end
 local HELP = {
     "/altscope mode none||ruleset||faction - which alts count (or use the settings window)",
     "/altscope status - mode and each adapted addon",
+    "/altscope addons - the supported addons (also in the settings window)",
     "/altscope settings - open the settings window (also: options)",
     "/altscope log off||basic||verbose - chat logging",
     "/altscope test - run the self-tests",
@@ -137,7 +176,11 @@ SlashCmdList.ALTSCOPE = function(msg)
     elseif cmd == "none" or cmd == "ruleset" or cmd == "faction" then
         ChooseMode(cmd)
     elseif cmd == "status" then
-        for _, l in ipairs(StatusLines()) do ns.Print(l) end
+        for _, l in ipairs(StatusLines(true)) do ns.Print(l) end
+    elseif cmd == "addons" then
+        ns.Print("Supported addons:")
+        for _, l in ipairs(ns.SupportedLines()) do print("  " .. l) end
+        ns.JournalOnce("acc-supported", true, #ns.SupportedLines() .. " addons")
     elseif cmd == "settings" or cmd == "options" or cmd == "config" then
         ns.OpenOptions()
     elseif cmd == "log" then
@@ -146,7 +189,7 @@ SlashCmdList.ALTSCOPE = function(msg)
     elseif cmd == "test" then
         if ns.RunTests then ns.RunTests() end
     else
-        for _, l in ipairs(StatusLines()) do ns.Print(l) end
+        for _, l in ipairs(StatusLines(true)) do ns.Print(l) end
         for _, l in ipairs(HELP) do ns.Print(l) end
     end
 end

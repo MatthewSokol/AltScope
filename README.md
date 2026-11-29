@@ -32,4 +32,4 @@ Characters whose ruleset AltScope can't tell (some addons saved a blank realm fo
 
 ## Commands
 
-`/altscope` (or `/ascope`): `status`, `mode none|ruleset|faction`, `settings` (or `options`), `log off|basic|verbose`, `test`.
+`/altscope` (or `/ascope`): `status`, `addons` (the supported addons, also listed in the settings window), `mode none|ruleset|faction`, `settings` (or `options`), `log off|basic|verbose`, `test`.
