@@ -40,6 +40,26 @@ A[#A + 1] = {
             if left > 0 then ns.JournalOnce("acc-altoholic-filter", true, left .. " realms left out") end
             return out
         end
+        -- On Forever, DataStore reads the realm name while the game is still loading and can get a
+        -- blank one, so characters of every ruleset and faction end up under realm "". When that
+        -- blank realm is "this realm", Altoholic's tooltip counts all of them. So for the tooltip
+        -- only (Altoholic's other screens keep listing everyone), leave out characters not in scope.
+        if not DS.GetCharacters then return false, "DataStore:GetCharacters not found" end
+        local origChars = DS.GetCharacters
+        DS.GetCharacters = function(self, realm, account)
+            local out = origChars(self, realm, account)
+            if ns.Mode() == "none" or type(out) ~= "table" then return out end
+            local s = debugstack and debugstack(2, 1, 0) or ""
+            if not (s:find("Altoholic", 1, true) and s:find("Tooltip", 1, true)) then return out end
+            local kept, left = {}, 0
+            for name, key in pairs(out) do
+                local faction = (self.GetCharacterFaction and self:GetCharacterFaction(key)) or ns.CharFaction(name)
+                if name == ns.me.name or ns.InScope(ns.CharRuleset(name), faction) then kept[name] = key
+                else left = left + 1 end
+            end
+            if left > 0 then ns.JournalOnce("acc-altoholic-chars", true, left .. " characters left out") end
+            return kept
+        end
         return true
     end,
     apply = function(mode)

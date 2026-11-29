@@ -49,7 +49,7 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 </details>
 
 <details open>
-<summary><b>2.2 Stage 2: acceptance (<code>_forever_</code>)</b> · 20 / 20</summary>
+<summary><b>2.2 Stage 2: acceptance (<code>_forever_</code>)</b> · 20 / 22</summary>
 
 <details open>
 <summary><b>2.2.1 First version: rulesets and factions for alt addons (#3, #1, #2, #4, #5, #6, #7, #8)</b> · 20 / 20</summary>
@@ -74,6 +74,14 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 - [x] 2.2.1.18 Hover the ForeverPlus info bar's gold: only characters in scope are listed (Every character mode lists them all) — seen in the screenshots
 - [x] 2.2.1.19 ArkInventory bag window, Switch Character: your ruleset and faction are listed at the top; each other group is one line ("PvE - Alliance (12)") that opens its characters on hover, and clicking one switches to it (`acc-ark-switch`) `auto validated` — acc-ark-switch on 0.1.0-beta1
 - [x] 2.2.1.20 `/altscope settings` and `/altscope addons` list the supported addons: green with the addon's own icon and a check when loaded, white with its icon when installed but turned off, gray with a gray dot when not installed (`acc-supported`) `auto validated` — acc-supported on 0.1.0-beta1
+
+</details>
+
+<details open>
+<summary><b>2.2.2 Altoholic tooltip: characters saved under a blank realm</b> · 0 / 2</summary>
+
+- [ ] 2.2.2.1 Log in on a PvE character and hover an item a PvP alt also has (one DataStore saved under a blank realm): Altoholic's count leaves the PvP alt out (`acc-altoholic-chars`) `auto validated`
+- [ ] 2.2.2.2 Altoholic's own windows (Summary, characters list) still list every character
 
 </details>
 </details>
