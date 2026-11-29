@@ -6,7 +6,7 @@
 ## OptionalDeps: Titan, DataStore, Syndicator, BagBrother, ArkInventory
 ## SavedVariables: AltScopeDB
 ## Category: Inventory
-## IconTexture: Interface\Icons\INV_Misc_Coin_02
+## IconTexture: Interface\AddOns\AltScope\Media\Icon
 ## X-Website: https://github.com/MatthewSokol/AltScope
 ## X-License: MIT
 

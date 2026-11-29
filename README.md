@@ -8,6 +8,10 @@ Your alt addons add up gold and item counts from every character you have. On Wo
 - **Lists stay complete where you need them:** ArkInventory's Switch Character menu still lists every character, grouped by ruleset and faction.
 - **Nothing to re-patch:** AltScope never edits another addon's files, so their updates don't undo it.
 
+## What makes AltScope different
+
+Each alt addon has its own realm and faction options, set separately, and none of them knows that on WoW Forever the ruleset (PvE or PvP), not the realm name, decides who can trade. AltScope is one setting that makes all of them agree: it teaches each addon what "connected" means on Forever and sets its options to match, without patching their files. And it keeps full lists where you still want them, such as ArkInventory's Switch Character menu, grouped instead of filtered.
+
 ## Screenshots
 
 ![The same gold list without and with AltScope](docs/screenshots/gold-before-after.png)
