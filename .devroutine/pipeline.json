@@ -41,7 +41,7 @@
   "deploy": [
     {
       "title": "Upload the beta or release zip to CurseForge",
-      "manual": "Project page > Files > Upload File: {artifacts}. Release type Beta for a -betaN build, Release otherwise; game version Forever; changelog from {notes}. The repo is private, so the CurseForge packager can't build from tags: upload by hand."
+      "manual": "Project page > Files > Upload File: {artifacts}. Release type Beta for a -betaN build, Release otherwise; game version Forever; changelog from {notes}. No CurseForge project yet, so upload by hand; once it exists, its packager can build from pushed release tags."
     },
     {
       "title": "Upload to Wago",

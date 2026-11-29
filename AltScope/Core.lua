@@ -22,7 +22,7 @@ function ns.Print(msg) print("|cff33ff99AltScope|r: " .. msg) end
 
 -- Chat logging: off, basic or verbose (/altscope log, the settings dropdown). It limits routine
 -- lines only: warnings, status and replies to commands always print. Only an explicit choice is
--- saved, so the default follows the build: basic for a dev build, off for a release.
+-- saved, and the default is off on every build (a dev build only adds verbose to the dropdown).
 local LOG_LEVEL = { off = 0, basic = 1, verbose = 2 }
 ns.LOG_NAMES = { "off", "basic", "verbose" }
 local GetMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
@@ -35,7 +35,7 @@ end
 function ns.ChatLevel()
     local v = AltScopeDB and AltScopeDB.chatLog
     if LOG_LEVEL[v] then return v end
-    return ns.IsDevBuild() and "basic" or "off"
+    return "off"
 end
 function ns.SetChatLevel(level)
     if not LOG_LEVEL[level] then return false end

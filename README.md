@@ -63,7 +63,9 @@ AltScope only changes what other addons count and show. It takes no actions in t
 
 ## Support
 
-Report problems and ideas in the comments on the addon's page. `/altscope status` and `/altscope test` show what to include.
+Report problems and ideas on [GitHub issues](https://github.com/MatthewSokol/AltScope/issues) or in the comments on the addon's page. `/altscope status` and `/altscope test` show what to include.
+
+Chat logging is off by default: `/altscope log basic` (or the settings window's dropdown) shows routine lines in chat.
 
 ## License
 
