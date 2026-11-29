@@ -6,7 +6,6 @@ Your alt addons add up gold and item counts from every character you have. On Wo
 - **Three modes:** same ruleset and faction (the default), same ruleset (both factions), or every character.
 - **Works with the addons you already use:** Altoholic, Titan Gold and Titan Alts, Bagnon/Bagnonium, ArkInventory, Syndicator/Baganator and the ForeverPlus info bar.
 - **Lists stay complete where you need them:** ArkInventory's Switch Character menu still lists every character, grouped by ruleset and faction.
-- **Nothing to re-patch:** AltScope never edits another addon's files, so their updates don't undo it.
 
 ## What makes AltScope different
 
@@ -18,17 +17,17 @@ Your alt addons add up gold and item counts from every character you have. On Wo
 
 ## Screenshots
 
-![The same gold list without and with AltScope](docs/screenshots/gold-before-after.png)
-*The same gold list without and with AltScope: PvP characters and the other faction drop out.*
-
-![An item tooltip's alt counts](docs/screenshots/tooltip.png)
-*An item tooltip's alt counts, only from characters you can trade with.*
+![Without AltScope](docs/screenshots/gold-before.png) ![With AltScope](docs/screenshots/gold-after.png)
+*Without AltScope the gold list counts every character, PvP and both factions; with it, only the ones you can trade with.*
 
 ![ArkInventory's Switch Character menu](docs/screenshots/switch-character.png)
 *ArkInventory's Switch Character menu, grouped by ruleset and faction.*
 
 ![The settings window](docs/screenshots/settings.png)
 *The settings window: the mode, chat logging and the supported addons.*
+
+![The supported addons in chat](docs/screenshots/addons.png)
+*`/as addons` lists each supported addon and whether you have it.*
 
 ## How to use it
 

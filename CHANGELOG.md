@@ -11,5 +11,4 @@
 - An icon of its own in the AddOn List and on the addon page.
 - A supported addons list in the settings window and `/altscope addons`, with each addon's icon and whether it's installed.
 - ArkInventory's Switch Character menu groups characters by ruleset and faction.
-- A test journal and release gate (`tools/release-check.js`), so in-game test steps can be checked from saved data.
 

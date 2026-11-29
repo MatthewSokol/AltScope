@@ -30,8 +30,8 @@ wow-addon, wow-forever, alts, bags-inventory
 docs/logo.png
 
 ## Screenshots
-- docs/screenshots/gold-before-after.png | The same gold list without and with AltScope: PvP characters and the other faction drop out.
-- docs/screenshots/tooltip.png | An item tooltip's alt counts, only from characters you can trade with.
+- docs/screenshots/gold-before.png | Without AltScope: the gold list counts every character, PvP and both factions.
+- docs/screenshots/gold-after.png | With AltScope: only the characters you can trade with, same ruleset and faction.
 - docs/screenshots/switch-character.png | ArkInventory's Switch Character menu, grouped by ruleset and faction.
 - docs/screenshots/settings.png | The settings window: the mode, chat logging and the supported addons.
-- docs/screenshots/demo.gif | Switch the mode and /reload: the gold list changes with it.
+- docs/screenshots/addons.png | /as addons lists each supported addon and whether you have it.

@@ -91,8 +91,8 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 
 - [ ] 3.1 Listing ready: `docs/listing.md` lints clean (`lint-listing.js --forbid` with a local names file), README and TOC Title/Notes/Category match it `auto executed · before the zip` `auto validated`
 - [x] 3.2.a Logo (`docs/logo.png`, square PNG, at least 400x400), also the in-game icon (`Media/Icon.tga`, from `tools/make-icon.ps1`)
-- [ ] 3.2.b The screenshots listed in `docs/listing.md` are in `docs/screenshots/`
-- [ ] 3.3 Every name in every image (and each GIF frame) is blurred, blacked out or made up; no other players' chat
+- [x] 3.2.b The screenshots listed in `docs/listing.md` are in `docs/screenshots/`
+- [x] 3.3 Every name in every image (and each GIF frame) is blurred, blacked out or made up; no other players' chat
 - [ ] 3.4 Privacy scan: no character, realm, guild or account name in the repo, its history, the zip or the images `auto executed · before the zip`
 - [ ] 3.5 Release zip: `pipeline.js prep 0.1.0` builds `AltScope-0.1.0.zip` from the candidate in a clean checkout, `tools/verify-zip.ps1` passes, and its files match the zip tested in 3.6 `auto executed · after the merge` `auto validated`
 - [ ] 3.6 `<env> profile zip dist\AltScope-0.1.0.zip`; log in once: self-tests pass (including "/as and /ascope are ours alone"), `/as settings` and `/as addons` work, no errors `auto validated`
