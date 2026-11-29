@@ -1,20 +1,44 @@
-# AltScope
+# AltScope: Alts You Can Trade With
 
-A WoW **Forever** addon. Your alt addons (Altoholic, Titan Gold, Bagnon, ArkInventory...) add up gold and item counts from every character you have. But a character on a PvP realm can't mail or trade with one on a PvE realm, and Horde and Alliance only meet at the neutral auction house. AltScope makes those addons count only the characters you can actually move things to.
+Your alt addons add up gold and item counts from every character you have. On WoW Forever, though, a character on a PvP realm can't mail or trade with one on a PvE realm, and Horde and Alliance only meet at the neutral auction house. AltScope makes those addons count only the characters you can actually move things to.
 
-## Modes
+- **Only tradeable alts count:** gold totals, item counts in tooltips, and alt lists leave out other rulesets and, by default, the other faction.
+- **Three modes:** same ruleset and faction (the default), same ruleset (both factions), or every character.
+- **Works with the addons you already use:** Altoholic, Titan Gold and Titan Alts, Bagnon/Bagnonium, ArkInventory, Syndicator/Baganator and the ForeverPlus info bar.
+- **Lists stay complete where you need them:** ArkInventory's Switch Character menu still lists every character, grouped by ruleset and faction.
+- **Nothing to re-patch:** AltScope never edits another addon's files, so their updates don't undo it.
+
+## Screenshots
+
+![The same gold list without and with AltScope](docs/screenshots/gold-before-after.png)
+*The same gold list without and with AltScope: PvP characters and the other faction drop out.*
+
+![An item tooltip's alt counts](docs/screenshots/tooltip.png)
+*An item tooltip's alt counts, only from characters you can trade with.*
+
+![ArkInventory's Switch Character menu](docs/screenshots/switch-character.png)
+*ArkInventory's Switch Character menu, grouped by ruleset and faction.*
+
+![The settings window](docs/screenshots/settings.png)
+*The settings window: the mode, chat logging and the supported addons.*
+
+## How to use it
+
+Install it and log in: it works with the default mode right away. Log in once on each character so AltScope learns its ruleset and faction (it also reads what your other addons already saved).
+
+- `/altscope settings` (or `/altscope options`) opens the settings window: the mode, chat logging, and which supported addons you have.
+- `/altscope mode faction`, `/altscope mode ruleset` or `/altscope mode none`, then `/reload`.
+- `/altscope addons` lists the supported addons in chat; `/altscope status` shows the mode and each addon's state; `/altscope test` runs the self-tests. `/ascope` works too.
 
 | Mode | Counts |
 |---|---|
+| Same ruleset and faction (default) | characters on your ruleset (PvE or PvP) and your faction |
+| Same ruleset | characters on your ruleset, both factions |
 | Every character | everything, as the addons do on their own |
-| Same ruleset | characters on the same ruleset (PvE or PvP), both factions |
-| Same ruleset and faction (default) | same ruleset and same faction |
 
-Pick one in the settings window (`/altscope settings`) or with `/altscope mode none|ruleset|faction`, then `/reload`.
+## What it changes in each addon
 
-## What it adapts
-
-AltScope never edits another addon's files. It replaces a few of their public functions after they load and sets their own options to match the mode, so their updates don't undo it. If an update renames one of those functions, AltScope says so in chat at login.
+AltScope replaces a few of their own public functions after they load and sets their own options to match the mode. If an update renames one of those functions, AltScope says so in chat at login.
 
 | Addon | How |
 |---|---|
@@ -26,10 +50,21 @@ AltScope never edits another addon's files. It replaces a few of their public fu
 | Syndicator / Baganator | their "connected realms only" and "faction only" options follow the mode |
 | ForeverPlus | its info bar's gold scope follows the mode, and characters not counted are left out of the list |
 | TradeSkillMaster | nothing to do: it already counts only the same ruleset and faction |
-| Accountant Classic | not adapted; use its own Server and Faction dropdowns |
 
-Characters whose ruleset AltScope can't tell (some addons saved a blank realm for a few characters) are left out until they log in once with AltScope installed.
+Accountant Classic isn't adapted: use its own Server and Faction dropdowns. Characters whose ruleset AltScope can't tell yet (some addons saved a blank realm) are left out until they log in once with AltScope installed.
 
-## Commands
+## Game versions
 
-`/altscope` (or `/ascope`): `status`, `addons` (the supported addons, also listed in the settings window), `mode none|ruleset|faction`, `settings` (or `options`), `log off|basic|verbose`, `test`.
+WoW Forever (interface 16001).
+
+## Within the rules
+
+AltScope only changes what other addons count and show. It takes no actions in the game and replaces no Blizzard function.
+
+## Support
+
+Report problems and ideas in the comments on the addon's page. `/altscope status` and `/altscope test` show what to include.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
