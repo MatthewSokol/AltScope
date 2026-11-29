@@ -40,18 +40,18 @@
   ],
   "deploy": [
     {
-      "title": "Push the release tag",
-      "run": "git push origin {tag}",
-      "mode": "github",
-      "note": "If the CurseForge/Wago packager builds from tags, this is the upload."
-    },
-    {
-      "title": "Upload to CurseForge",
-      "manual": "Project page > Files > Upload File: {artifacts}, release type Release, game versions from the TOC, changelog from {notes}. Skip if the packager builds from the pushed tag."
+      "title": "Upload the beta or release zip to CurseForge",
+      "manual": "Project page > Files > Upload File: {artifacts}. Release type Beta for a -betaN build, Release otherwise; game version Forever; changelog from {notes}. The repo is private, so the CurseForge packager can't build from tags: upload by hand."
     },
     {
       "title": "Upload to Wago",
-      "manual": "Same zip and notes on addons.wago.io (skip if the packager handles it)."
+      "manual": "Same zip and notes on addons.wago.io, same release type (skip if not listed there)."
+    },
+    {
+      "title": "Push the release tag",
+      "run": "git push origin {tag}",
+      "mode": "github",
+      "note": "Only for a full release, after the uploads. Beta tags stay local."
     }
   ],
   "intake": [
@@ -62,12 +62,12 @@
     {
       "name": "CurseForge comments",
       "kind": "web",
-      "url": "https://www.curseforge.com/wow/addons/<slug>/comments"
+      "url": "https://www.curseforge.com/wow/addons/altscope/comments"
     },
     {
       "name": "Wago comments",
       "kind": "web",
-      "url": "https://addons.wago.io/addons/<slug>"
+      "url": "https://addons.wago.io/addons/altscope"
     },
     {
       "name": "Backlog",

@@ -87,10 +87,16 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 </details>
 
 <details open>
-<summary><b>3 Stage 3: release</b> · 0 / 3</summary>
+<summary><b>3 Stage 3: release (first upload: 0.1.0-beta1)</b> · 0 / 9</summary>
 
-- [ ] 3.1 Release zip built from the tag; `<env> profile zip dist\AltScope-<version>.zip`; log in once; self-tests pass `auto validated`
-- [ ] 3.2 `<env> restore --client _forever_` `auto executed · after the zip test`
-- [ ] 3.3 Push the tag and upload (`.devroutine/pipeline.json` deploy steps)
+- [ ] 3.1 Listing ready: `docs/listing.md` lints clean (`lint-listing.js --forbid` with a local names file), README and TOC Title/Notes/Category match it `auto executed · before the zip` `auto validated`
+- [ ] 3.2 Logo (`docs/logo.png`, square PNG, at least 400x400) and the screenshots listed in `docs/listing.md` are in `docs/screenshots/`
+- [ ] 3.3 Every name in every image (and each GIF frame) is blurred, blacked out or made up; no other players' chat
+- [ ] 3.4 Privacy scan: no character, realm, guild or account name in the repo, its history, the zip or the images `auto executed · before the zip`
+- [ ] 3.5 Beta zip built from the candidate commit: `package.ps1 -Version 0.1.0-beta1`, then `tools/verify-zip.ps1` passes `auto executed · after the merge` `auto validated`
+- [ ] 3.6 `<env> profile zip distAltScope-0.1.0-beta1.zip`; log in once: self-tests pass, `/altscope addons` lists your addons, no errors `auto validated`
+- [ ] 3.7 `<env> restore --client _forever_` `auto executed · after the zip test`
+- [ ] 3.8 Upload the zip to CurseForge (and Wago, if wanted) with release type **Beta**, game version Forever, the CHANGELOG entry as notes, and the listing's name, summary, categories, logo and screenshots
+- [ ] 3.9 Tag `v0.1.0-beta1` on the candidate commit (lightweight, local); add `## X-Curse-Project-ID` / `## X-Wago-ID` to the TOC once the projects exist
 
 </details>
