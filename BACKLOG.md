@@ -6,8 +6,7 @@ Work to pick from. One line per item: `- [ ] **Title:** what and why (source; le
 
 ## Next
 
-- [ ] **P0 Beta 0.1.0-beta1:** first public upload as a CurseForge Beta. Waiting on: in-game OK for PRs #7 and #8, the logo and screenshots. Steps: TESTING.md stage 3 (beta prep; minor)
-- [ ] **Release 0.1.0:** the full release once beta feedback is in (beta; minor)
+- [ ] **P0 Release 0.1.0:** first public upload, as a full Release. Waiting on: the /as pass on AltScope-0.1.0.zip, the screenshots, and the CurseForge project. Steps: TESTING.md stage 3 (minor)
 
 ## Later
 
