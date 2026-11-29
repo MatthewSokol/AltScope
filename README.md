@@ -10,7 +10,11 @@ Your alt addons add up gold and item counts from every character you have. On Wo
 
 ## What makes AltScope different
 
-Each alt addon has its own realm and faction options, set separately, and none of them knows that on WoW Forever the ruleset (PvE or PvP), not the realm name, decides who can trade. AltScope is one setting that makes all of them agree: it teaches each addon what "connected" means on Forever and sets its options to match, without patching their files. And it keeps full lists where you still want them, such as ArkInventory's Switch Character menu, grouped instead of filtered.
+- **Knows Forever's rule:** other alt addons go by realm name. On WoW Forever, the ruleset (PvE or PvP) and the faction decide who can trade, and AltScope teaches each addon that.
+- **One setting for all of them:** instead of hunting through each addon's own realm and faction options, pick one mode and they all follow it.
+- **Nothing to re-patch:** it never edits another addon's files, so their updates don't undo it, and it tells you at login if an update changed something it relies on.
+- **Grouped where a full list helps:** ArkInventory's Switch Character menu still shows every character, grouped by ruleset and faction instead of filtered.
+- **Shows what it covers:** `/altscope addons` lists each supported addon with its icon and whether you have it.
 
 ## Screenshots
 
