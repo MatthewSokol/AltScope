@@ -35,6 +35,17 @@ function ns.RunTests(quiet)
     check("client: C_GameRules", type(C_GameRules), "table")
     check("client: game ruleset", ns.GameRuleset() ~= nil, true)
 
+    -- Our short commands belong to no other addon and no Blizzard command (both register the same way).
+    local taken
+    for key in pairs(SlashCmdList) do
+        for i = 1, 20 do
+            local cmd = _G["SLASH_" .. key .. i]
+            if cmd == nil then break end
+            if key ~= "ALTSCOPE" and (cmd:lower() == "/as" or cmd:lower() == "/ascope") then taken = key end
+        end
+    end
+    check("client: /as and /ascope are ours alone", taken, nil)
+
     if not quiet then ns.Print(string.format("Self-tests: %d passed, %d failed", pass, fail)) end
     return pass, fail
 end

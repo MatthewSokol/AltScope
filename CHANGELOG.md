@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- `/as` as a short command, alongside `/altscope` and `/ascope`.
+
 ## [0.1.0] - 2026-11-29
 
 ### Added

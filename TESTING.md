@@ -68,7 +68,7 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 - [ ] 2.2.1.12 Log in on a PvP character: Titan Gold and the tooltips show only PvP characters of your faction (`acc-login-pvp`) `auto validated`
 - [ ] 2.2.1.13 A second character's first login switches its Titan Gold settings to the mode by itself
 - [ ] 2.2.1.14 `/altscope settings` opens the window: mode dropdown with a tooltip per choice, chat-log dropdown, status lines (`acc-settings`) `auto validated`
-- [ ] 2.2.1.15 `/altscope options` and `/ascope settings` open the same window; Escape closes it
+- [ ] 2.2.1.15 `/altscope options`, `/ascope settings` and `/as settings` open the same window; Escape closes it; `/altscope test` passes "/as and /ascope are ours alone"
 - [ ] 2.2.1.16 Changing a setting inside Altoholic or Titan Gold afterwards sticks until you pick a mode again
 - [ ] 2.2.1.17 `/altscope log off`, then `/altscope log basic`: the reply confirms each, and the setting survives `/reload`
 - [ ] 2.2.1.18 Hover the ForeverPlus info bar's gold: only characters in scope are listed (Every character mode lists them all)

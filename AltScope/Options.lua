@@ -165,10 +165,12 @@ local HELP = {
     "/altscope settings - open the settings window (also: options)",
     "/altscope log off||basic||verbose - chat logging",
     "/altscope test - run the self-tests",
+    "/as and /ascope work too, for example /as settings",
 }
 
 SLASH_ALTSCOPE1 = "/altscope"
 SLASH_ALTSCOPE2 = "/ascope"
+SLASH_ALTSCOPE3 = "/as"
 SlashCmdList.ALTSCOPE = function(msg)
     local cmd, arg = (msg or ""):lower():match("^%s*(%S*)%s*(%S*)")
     if cmd == "mode" then

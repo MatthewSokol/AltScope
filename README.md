@@ -36,7 +36,7 @@ Install it and log in: it works with the default mode right away. Log in once on
 
 - `/altscope settings` (or `/altscope options`) opens the settings window: the mode, chat logging, and which supported addons you have.
 - `/altscope mode faction`, `/altscope mode ruleset` or `/altscope mode none`, then `/reload`.
-- `/altscope addons` lists the supported addons in chat; `/altscope status` shows the mode and each addon's state; `/altscope test` runs the self-tests. `/ascope` works too.
+- `/altscope addons` lists the supported addons in chat; `/altscope status` shows the mode and each addon's state; `/altscope test` runs the self-tests. `/as` and `/ascope` work too (`/as settings`, `/as addons`).
 
 | Mode | Counts |
 |---|---|
