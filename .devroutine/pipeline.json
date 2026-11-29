@@ -28,10 +28,16 @@
       "node tools/pipes.js AltScope",
       "node tools/test.js"
     ],
-    "package": [],
-    "verifyPackage": []
+    "package": [
+      "powershell -NoProfile -ExecutionPolicy Bypass -File package.ps1 -Version {version}"
+    ],
+    "verifyPackage": [
+      "powershell -NoProfile -ExecutionPolicy Bypass -File tools/verify-zip.ps1 dist/AltScope-{version}.zip"
+    ]
   },
-  "artifacts": [],
+  "artifacts": [
+    "dist/*.zip"
+  ],
   "deploy": [
     {
       "title": "Push the release tag",
