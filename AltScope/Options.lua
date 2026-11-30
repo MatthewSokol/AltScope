@@ -162,7 +162,7 @@ local HELP = {
     "/altscope mode none||ruleset||faction - which alts count (or use the settings window)",
     "/altscope status - mode and each adapted addon",
     "/altscope addons - the supported addons (also in the settings window)",
-    "/altscope settings - open the settings window (also: options)",
+    "/altscope settings - open the settings window (also: options, Esc > Options > AddOns, the addon compartment)",
     "/altscope log off||basic||verbose - chat logging",
     "/altscope test - run the self-tests",
     "/altscope help - this list (also: ?)",

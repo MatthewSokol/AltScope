@@ -60,6 +60,14 @@ function ns.RunTests(quiet)
     check("log upgrade: saved choice kept", migrated({ chatLog = "verbose" }, false, true), "verbose")
     check("log upgrade: runs once", migrated({ chatLogMigrated = true }, false, true), nil)
 
+    -- The other ways to open the settings, where the client has them.
+    if Settings and Settings.RegisterCanvasLayoutCategory or InterfaceOptions_AddCategory then
+        check("entry: Esc > Options page registered", ns.optionsCategory ~= nil, true)
+    end
+    if AddonCompartmentFrame and AddonCompartmentFrame.RegisterAddon then
+        check("entry: addon compartment entry registered", ns.compartmentEntry, true)
+    end
+
     -- The bare command, help and an unknown word, through the slash handler (lines collected, not printed).
     if ns.HandleSlash then
         local function run(msg) local got = {}; ns.HandleSlash(msg, function(l) got[#got + 1] = l end); return got end

@@ -50,7 +50,7 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 </details>
 
 <details open>
-<summary><b>2.2 Stage 2: acceptance (<code>_forever_</code>)</b> · 20 / 22</summary>
+<summary><b>2.2 Stage 2: acceptance (<code>_forever_</code>)</b> · 20 / 25</summary>
 
 <details open>
 <summary><b>2.2.1 First version: rulesets and factions for alt addons (#3, #1, #2, #4, #5, #6, #7, #8)</b> · 20 / 20</summary>
@@ -83,6 +83,15 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 
 - [ ] 2.2.2.1 Log in on a PvE character and hover an item a PvP alt also has (one DataStore saved under a blank realm): Altoholic's count leaves the PvP alt out (`acc-altoholic-chars`) `auto validated`
 - [ ] 2.2.2.2 Altoholic's own windows (Summary, characters list) still list every character
+
+</details>
+
+<details open>
+<summary><b>2.2.3 More ways to open the settings</b> · 0 / 3</summary>
+
+- [ ] 2.2.3.1 `/as settings` opens the window (the slash way)
+- [ ] 2.2.3.2 Esc > Options > AddOns > AltScope shows the AltScope page; its "Open AltScope settings" button closes Options and opens the window (`acc-open-optionspage`) `auto validated`
+- [ ] 2.2.3.3 The addon compartment (the addon list by the minimap) lists AltScope with its icon; clicking it opens the window (`acc-open-compartment`) `auto validated`
 
 </details>
 </details>
