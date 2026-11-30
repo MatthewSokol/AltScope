@@ -36,6 +36,8 @@ const STEPS = {
   "acc-bagbrother-filter": { text: "Bagnon left an out-of-scope character out of a count" },
   "acc-ark-filter": { text: "ArkInventory treated an other-ruleset realm as not connected" },
   "acc-ark-switch": { text: "ArkInventory's Switch Character menu was grouped by ruleset and faction" },
+  "acc-open-optionspage": { text: "Esc > Options > AddOns > AltScope opened the settings window" },
+  "acc-open-compartment": { text: "The addon compartment entry opened the settings window" },
   "acc-supported": { text: "The supported addons list was shown (settings window or /altscope addons)", required: true },
 };
 
