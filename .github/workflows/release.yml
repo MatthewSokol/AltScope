@@ -10,7 +10,7 @@ on:
   push:
     tags: ["v[0-9]*"]
     branches: ["**"]
-    paths: [".github/workflows/release.yml", "tools/cf-upload.js", "tools/verify-zip.ps1", "tools/changelog-entry.js", "package.ps1"]
+    paths: [".github/workflows/release.yml", "tools/cf-upload.js", "tools/verify-zip.ps1", "tools/changelog-entry.js", "tools/cf-promote.js", ".github/workflows/promote.yml", "package.ps1"]
   workflow_dispatch:
     inputs:
       version:
@@ -18,7 +18,7 @@ on:
         required: false
         default: ""
 permissions:
-  contents: read
+  contents: write # the GitHub release that keeps the CurseForge file id
 concurrency: release
 jobs:
   release:
@@ -63,6 +63,7 @@ jobs:
           name: AltScope-${{ env.VERSION }}
           path: dist/AltScope-*
       - name: Upload to CurseForge
+        id: upload
         env:
           CF_API_KEY: ${{ secrets.CF_API_KEY }}
           CF_PROJECT_ID: ${{ vars.CF_PROJECT_ID }}
@@ -72,6 +73,18 @@ jobs:
         run: >-
           node tools/cf-upload.js "dist/AltScope-$VERSION.zip" --version "$VERSION"
           --changelog "dist/AltScope-$VERSION-changelog.md" $DRY
+      - name: GitHub release with the CurseForge file id
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE_ID: ${{ steps.upload.outputs.file_id }}
+          CF_RELEASE_TYPE: ${{ vars.CF_RELEASE_TYPE }}
+        run: |
+          notes="dist/AltScope-$VERSION-changelog.md"
+          { cat "$notes"; echo; echo "CurseForge file: $FILE_ID"; } > dist/github-release.md
+          pre=--prerelease; [ "${CF_RELEASE_TYPE:-release}" = release ] && pre=
+          gh release create "$GITHUB_REF_NAME" "dist/AltScope-$VERSION.zip" --title "AltScope $VERSION" --notes-file dist/github-release.md $pre
+          echo "CurseForge file: $FILE_ID (kept in the $GITHUB_REF_NAME GitHub release for promote.yml)" >> "$GITHUB_STEP_SUMMARY"
       - name: What's left for you
         if: github.ref_type == 'tag'
         env:

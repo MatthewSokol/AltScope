@@ -65,7 +65,9 @@ async function gameVersions() {
   if (!r.ok) fail(`upload: ${r.status} ${body.slice(0, 500)}`);
   const id = JSON.parse(body).id;
   console.log(`Uploaded as ${releaseType}, file id ${id}. CurseForge reviews it before players get it.`);
-  // Until promote.yml records it, the file id goes on the run's summary page: promoting a Beta needs it.
+  // The workflow keeps the file id in the tag's GitHub release, where promote.yml reads it.
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `file_id=${id}
+`);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
     `CurseForge file id: **${id}** (project ${project}, ${releaseType}, ${metadata.displayName})
 
