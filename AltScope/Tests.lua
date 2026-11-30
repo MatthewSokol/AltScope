@@ -46,6 +46,17 @@ function ns.RunTests(quiet)
     end
     check("client: /as and /ascope are ours alone", taken, nil)
 
+    -- The bare command, help and an unknown word, through the slash handler (lines collected, not printed).
+    if ns.HandleSlash then
+        local function run(msg) local got = {}; ns.HandleSlash(msg, function(l) got[#got + 1] = l end); return got end
+        local bare, help, unknown = run(""), run("help"), run("wibble")
+        check("slash: bare ends with where help is", (bare[#bare] or ""):find("/altscope help", 1, true) ~= nil, true)
+        check("slash: help lists the commands", #help >= 6 and help[1]:find("/altscope", 1, true) == 1, true)
+        check("slash: ? is help", #run("?"), #help)
+        check("slash: unknown word is one line", #unknown == 1
+            and unknown[1] == "Unknown command 'wibble': /altscope help lists them.", true)
+    end
+
     if not quiet then ns.Print(string.format("Self-tests: %d passed, %d failed", pass, fail)) end
     return pass, fail
 end

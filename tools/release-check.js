@@ -22,6 +22,7 @@ const ADDON = "AltScope";
 const STEPS = {
   "smoke-selftest": { text: "Self-tests pass at login", smoke: true, required: true },
   "smoke-hooks": { text: "Every loaded adapter hooked and applied", smoke: true, required: true },
+  "sm-help": { text: "/altscope help listed the commands" },
   "acc-mode-ruleset": { text: "A login ran in Same ruleset mode", required: true },
   "acc-mode-faction": { text: "A login ran in Same ruleset and faction mode", required: true },
   "acc-mode-none": { text: "A login ran in Every character mode", required: true },
