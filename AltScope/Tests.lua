@@ -46,6 +46,20 @@ function ns.RunTests(quiet)
     end
     check("client: /as and /ascope are ours alone", taken, nil)
 
+    -- Dev builds: only a clean X.Y.Z (or vX.Y.Z) is a release.
+    for _, v in ipairs({ "1.2.0", "v1.2.0" }) do check("release build: " .. v, ns.IsDevBuild(v), false) end
+    for _, v in ipairs({ "v1.2.0-3-gabc1234", "v1.2.0-dirty", "abc1234", "candidate/v1.2.0", "dev", "",
+        "@project-version@", "0.1.0-beta1" }) do
+        check("dev build: '" .. v .. "'", ns.IsDevBuild(v), true)
+    end
+    -- The one-time chat logging upgrade, on throwaway tables.
+    local function migrated(db, fresh, dev) ns.MigrateChatLevel(db, fresh, dev); return db.chatLog end
+    check("log upgrade: existing dev install keeps basic", migrated({}, false, true), "basic")
+    check("log upgrade: fresh install stays off", migrated({}, true, true), nil)
+    check("log upgrade: release build stays off", migrated({}, false, false), nil)
+    check("log upgrade: saved choice kept", migrated({ chatLog = "verbose" }, false, true), "verbose")
+    check("log upgrade: runs once", migrated({ chatLogMigrated = true }, false, true), nil)
+
     -- The bare command, help and an unknown word, through the slash handler (lines collected, not printed).
     if ns.HandleSlash then
         local function run(msg) local got = {}; ns.HandleSlash(msg, function(l) got[#got + 1] = l end); return got end
