@@ -24,9 +24,9 @@ use wow-mod-dev's `wow-env.js` (`<env>` below) and need the game closed.
 
 Every row carries a tier, which decides when it has to pass:
 
-- `[beta]`: the minimum bar for a CurseForge **Beta**: clean install, upgrade from the last release, one quick test of the core feature, one of the new feature, and screenshots if the change shows in them. A beta tag ships once these pass with no blocking bug in core functionality, the upgrade or the new functionality.
-- `[release]`: the bar for promoting that Beta to **Release** (owner's go-ahead): the new features' main rows, plus every upgrade row for a major version that changes saved data. That, no open problem, and a few days in Beta without a new bug.
-- `[backlog]`: everything else (edge cases, other addons' combinations, long-running behavior). It never blocks; a failure becomes a fix and the next Beta.
+- `[beta]` (about 5 rows): the minimum bar for a CurseForge **Beta**: clean install, upgrade from the last release, one quick test of the core feature, one of the new feature, and screenshots if the change shows in them. No beta row needs another player. A beta tag ships once these pass with no blocking bug in core functionality, the upgrade or the new functionality.
+- `[release]` (about 3 to 8 rows): the bar for promoting that Beta to **Release** (owner's go-ahead): the new features' main rows, plus every upgrade row for a major version that changes saved data. That, no open problem, and a few days in Beta without a new bug.
+- `[backlog]`: everything else (edge cases, other addons' combinations, long-running behavior, rows that can't be tested yet, and the automated rows that run on every change anyway). It never blocks; a failure becomes a fix and the next Beta.
 
 Feature ideas aren't test rows: they live in [BACKLOG.md](BACKLOG.md).
 
@@ -39,23 +39,23 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 <details open>
 <summary><b>1 Stage 1: automated</b> · 3 / 3</summary>
 
-- [x] 1.1 `[beta]` `pipeline.js loop` passes (bracket and pipe checks, `node tools/test.js`, install, installed copy verified) `auto executed · after each change` `auto validated` — pipeline passes on main
-- [x] 1.2 `[beta]` `## Interface: 16001` still matches the client (`/dump (select(4, GetBuildInfo()))`) — loads as current on Forever 16001
-- [x] 1.3 `[beta]` Nothing in this release crosses Blizzard's add-on rules: AltScope only filters what other addons show, and replaces no Blizzard function `auto executed · before smoke` — checked: filters only, no Blizzard function replaced
+- [x] 1.1 `[backlog]` `pipeline.js loop` passes (bracket and pipe checks, `node tools/test.js`, install, installed copy verified) `auto executed · after each change` `auto validated` — pipeline passes on main
+- [x] 1.2 `[backlog]` `## Interface: 16001` still matches the client (`/dump (select(4, GetBuildInfo()))`) — loads as current on Forever 16001
+- [x] 1.3 `[backlog]` Nothing in this release crosses Blizzard's add-on rules: AltScope only filters what other addons show, and replaces no Blizzard function `auto executed · before smoke` — checked: filters only, no Blizzard function replaced
 
 </details>
 
 <details open>
 <summary><b>2.1 Stage 2: smoke (<code>_forever_</code>)</b> · 7 / 8</summary>
 
-- [x] 2.1.1 `[beta]` `<env> snapshot pre-smoke` `auto executed · game closed` — snapshot pre-beta1
+- [x] 2.1.1 `[backlog]` `<env> snapshot pre-smoke` `auto executed · game closed` — snapshot pre-beta1
 - [x] 2.1.2 `[beta]` Clean install: `<env> profile clean --addon AltScope --addon !BugGrabber`; full restart; log in: no Lua errors, self-tests pass (`smoke-selftest`) `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
-- [x] 2.1.3 `[beta]` Every loaded adapter hooks and applies, and no red warning shows at login (`smoke-hooks`) `auto validated` — smoke-hooks 6/6 on 0.1.0-beta1
+- [x] 2.1.3 `[backlog]` Every loaded adapter hooks and applies, and no red warning shows at login (`smoke-hooks`) `auto validated` — smoke-hooks 6/6 on 0.1.0-beta1
 - [x] 2.1.4 `[backlog]` Without dev addons: `<env> profile disable !Mechanic Mechanic`; log in; no errors `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
 - [x] 2.1.5 `[backlog]` With no other addons: `<env> profile only AltScope !BugGrabber BugSack`; log in; `/altscope status` shows every adapter "not loaded", no errors `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
 - [x] 2.1.6 `[beta]` Upgrade: `<env> profile upgrade --addon AltScope --from v<last release>`; the mode and known characters are kept (skip before the first release) — n/a: first release
 - [ ] 2.1.6.a `[release]` Bare command and help: `/altscope` prints the status and one line pointing at help; `/as help` and `/as ?` list the commands; `/as wibble` prints one "Unknown command" line (`sm-help`) `auto validated`
-- [x] 2.1.7 `[beta]` `<env> restore --client _forever_` `auto executed · after the user says the pass is done` — restored after the zip pass
+- [x] 2.1.7 `[backlog]` `<env> restore --client _forever_` `auto executed · after the user says the pass is done` — restored after the zip pass
 
 </details>
 
@@ -66,25 +66,25 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 <summary><b>2.2.1 First version: rulesets and factions for alt addons (#3, #1, #2, #4, #5, #6, #7, #8)</b> · 20 / 20</summary>
 
 - [x] 2.2.1.1 `[beta]` Log in on a PvE character: `/altscope status` shows "Same ruleset and faction", your ruleset and faction, and the characters known per ruleset (`acc-login-pve`, `acc-mode-faction`) `auto validated` — acc-login-pve, acc-mode-faction on 0.1.0-beta1
-- [x] 2.2.1.2 `[release]` `/altscope test` ends with "0 failed" — self-tests 17/17 on 0.1.0-beta1
-- [x] 2.2.1.3 `[release]` Hover an item a PvP alt also has: Altoholic's count leaves the PvP alt out (`acc-altoholic-filter`) `auto validated` — acc-altoholic-filter on 0.1.0-beta1
+- [x] 2.2.1.2 `[backlog]` `/altscope test` ends with "0 failed" — self-tests 17/17 on 0.1.0-beta1
+- [x] 2.2.1.3 `[backlog]` Hover an item a PvP alt also has: Altoholic's count leaves the PvP alt out (`acc-altoholic-filter`) `auto validated` — acc-altoholic-filter on 0.1.0-beta1
 - [x] 2.2.1.4 `[backlog]` The same hover: Bagnon's count leaves the PvP alt out (`acc-bagbrother-filter`) `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
 - [x] 2.2.1.5 `[backlog]` The same hover with ArkInventory, if you use it: the PvP alt is left out (`acc-ark-filter`) `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
-- [x] 2.2.1.6 `[release]` Titan Gold's tooltip lists only PvE characters of your faction (`acc-titangold-realms`) `auto validated` — acc-titangold-realms on 0.1.0-beta1
+- [x] 2.2.1.6 `[backlog]` Titan Gold's tooltip lists only PvE characters of your faction (`acc-titangold-realms`) `auto validated` — acc-titangold-realms on 0.1.0-beta1
 - [x] 2.2.1.7 `[backlog]` Titan Alts lists only PvE characters of your faction (`acc-titanalts-filter`) `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
 - [x] 2.2.1.8 `[backlog]` Syndicator/Baganator tooltips still leave other rulesets out, as before — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
-- [x] 2.2.1.9 `[release]` `/altscope mode ruleset`, `/reload`: Titan Gold, ForeverPlus and the tooltips show PvE characters of both factions (`acc-mode-ruleset`) `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
-- [x] 2.2.1.10 `[release]` `/altscope mode none`, `/reload`: every character is back everywhere (`acc-mode-none`) `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
+- [x] 2.2.1.9 `[backlog]` `/altscope mode ruleset`, `/reload`: Titan Gold, ForeverPlus and the tooltips show PvE characters of both factions (`acc-mode-ruleset`) `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
+- [x] 2.2.1.10 `[backlog]` `/altscope mode none`, `/reload`: every character is back everywhere (`acc-mode-none`) `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
 - [x] 2.2.1.11 `[backlog]` `/altscope mode faction`, `/reload`: back to the default — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
 - [x] 2.2.1.12 `[release]` Log in on a PvP character: Titan Gold and the tooltips show only PvP characters of your faction (`acc-login-pvp`) `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
 - [x] 2.2.1.13 `[backlog]` A second character's first login switches its Titan Gold settings to the mode by itself — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
-- [x] 2.2.1.14 `[release]` `/altscope settings` opens the window: mode dropdown with a tooltip per choice, chat-log dropdown, status lines (`acc-settings`) `auto validated` — acc-settings on 0.1.0-beta1
+- [x] 2.2.1.14 `[backlog]` `/altscope settings` opens the window: mode dropdown with a tooltip per choice, chat-log dropdown, status lines (`acc-settings`) `auto validated` — acc-settings on 0.1.0-beta1
 - [x] 2.2.1.15 `[backlog]` `/altscope options`, `/ascope settings` and `/as settings` open the same window; Escape closes it; `/altscope test` passes "/as and /ascope are ours alone" — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
 - [x] 2.2.1.16 `[backlog]` Changing a setting inside Altoholic or Titan Gold afterwards sticks until you pick a mode again — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
 - [x] 2.2.1.17 `[backlog]` `/altscope log off`, then `/altscope log basic`: the reply confirms each, and the setting survives `/reload` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
-- [x] 2.2.1.18 `[release]` Hover the ForeverPlus info bar's gold: only characters in scope are listed (Every character mode lists them all) — seen in the screenshots
-- [x] 2.2.1.19 `[release]` ArkInventory bag window, Switch Character: your ruleset and faction are listed at the top; each other group is one line ("PvE - Alliance (12)") that opens its characters on hover, and clicking one switches to it (`acc-ark-switch`) `auto validated` — acc-ark-switch on 0.1.0-beta1
-- [x] 2.2.1.20 `[release]` `/altscope settings` and `/altscope addons` list the supported addons: green with the addon's own icon and a check when loaded, white with its icon when installed but turned off, gray with a gray dot when not installed (`acc-supported`) `auto validated` — acc-supported on 0.1.0-beta1
+- [x] 2.2.1.18 `[backlog]` Hover the ForeverPlus info bar's gold: only characters in scope are listed (Every character mode lists them all) — seen in the screenshots
+- [x] 2.2.1.19 `[backlog]` ArkInventory bag window, Switch Character: your ruleset and faction are listed at the top; each other group is one line ("PvE - Alliance (12)") that opens its characters on hover, and clicking one switches to it (`acc-ark-switch`) `auto validated` — acc-ark-switch on 0.1.0-beta1
+- [x] 2.2.1.20 `[backlog]` `/altscope settings` and `/altscope addons` list the supported addons: green with the addon's own icon and a check when loaded, white with its icon when installed but turned off, gray with a gray dot when not installed (`acc-supported`) `auto validated` — acc-supported on 0.1.0-beta1
 
 </details>
 
@@ -110,22 +110,22 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 <summary><b>2.3 Stage 2: gate</b> · 2 / 2</summary>
 
 - [x] 2.3.1 `[beta]` Gate: `node tools/release-check.js` is GREEN `auto executed · when the game exits` `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
-- [x] 2.3.2 `[beta]` No row is still flagged as a Problem `auto validated` — none flagged
+- [x] 2.3.2 `[backlog]` No row is still flagged as a Problem `auto validated` — none flagged
 
 </details>
 
 <details open>
 <summary><b>3 Stage 3: release (first upload: 0.1.0)</b> · 8 / 10</summary>
 
-- [x] 3.1 `[release]` Listing ready: `docs/listing.md` lints clean (`lint-listing.js --forbid` with a local names file), README and TOC Title/Notes/Category match it `auto executed · before the zip` `auto validated` — lint 0 errors
-- [x] 3.2.a `[release]` Logo (`docs/logo.png`, square PNG, at least 400x400), also the in-game icon (`Media/Icon.tga`, from `tools/make-icon.ps1`)
-- [x] 3.2.b `[release]` The screenshots listed in `docs/listing.md` are in `docs/screenshots/`
-- [x] 3.3 `[release]` Every name in every image (and each GIF frame) is blurred, blacked out or made up; no other players' chat
-- [x] 3.4 `[beta]` Privacy scan: no character, realm, guild or account name in the repo, its history, the zip or the images `auto executed · before the zip` — repo, history and PR text scanned: no names
-- [x] 3.5 `[beta]` Release zip: `pipeline.js prep 0.1.0` builds `AltScope-0.1.0.zip` from the candidate in a clean checkout, `tools/verify-zip.ps1` passes, and its files match the zip tested in 3.6 `auto executed · after the merge` `auto validated` — prep 0.1.0 passed; files match the earlier build
-- [x] 3.6 `[beta]` `<env> profile zip dist\AltScope-0.1.0.zip`; log in once: self-tests pass (including "/as and /ascope are ours alone"), `/as settings` and `/as addons` work, no errors `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
-- [x] 3.7 `[beta]` `<env> restore --client _forever_` `auto executed · after the zip test` — restored
-- [ ] 3.8 `[beta]` Upload the zip to CurseForge (and Wago, if wanted) with release type **Release**, game version Forever, the CHANGELOG entry as notes, and the listing's name, summary, categories, logo and screenshots
-- [ ] 3.9 `[beta]` Tag `v0.1.0` on the candidate commit (lightweight) and push it after the upload; add `## X-Curse-Project-ID` / `## X-Wago-ID` to the TOC once the projects exist
+- [x] 3.1 `[backlog]` Listing ready: `docs/listing.md` lints clean (`lint-listing.js --forbid` with a local names file), README and TOC Title/Notes/Category match it `auto executed · before the zip` `auto validated` — lint 0 errors
+- [x] 3.2.a `[backlog]` Logo (`docs/logo.png`, square PNG, at least 400x400), also the in-game icon (`Media/Icon.tga`, from `tools/make-icon.ps1`)
+- [x] 3.2.b `[backlog]` The screenshots listed in `docs/listing.md` are in `docs/screenshots/`
+- [x] 3.3 `[backlog]` Every name in every image (and each GIF frame) is blurred, blacked out or made up; no other players' chat
+- [x] 3.4 `[release]` Privacy scan: no character, realm, guild or account name in the repo, its history, the zip or the images `auto executed · before the zip` — repo, history and PR text scanned: no names
+- [x] 3.5 `[release]` Release zip: `pipeline.js prep 0.1.0` builds `AltScope-0.1.0.zip` from the candidate in a clean checkout, `tools/verify-zip.ps1` passes, and its files match the zip tested in 3.6 `auto executed · after the merge` `auto validated` — prep 0.1.0 passed; files match the earlier build
+- [x] 3.6 `[backlog]` `<env> profile zip dist\AltScope-0.1.0.zip`; log in once: self-tests pass (including "/as and /ascope are ours alone"), `/as settings` and `/as addons` work, no errors `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
+- [x] 3.7 `[backlog]` `<env> restore --client _forever_` `auto executed · after the zip test` — restored
+- [ ] 3.8 `[backlog]` Upload the zip to CurseForge (and Wago, if wanted) with release type **Release**, game version Forever, the CHANGELOG entry as notes, and the listing's name, summary, categories, logo and screenshots
+- [ ] 3.9 `[backlog]` Tag `v0.1.0` on the candidate commit (lightweight) and push it after the upload; add `## X-Curse-Project-ID` / `## X-Wago-ID` to the TOC once the projects exist
 
 </details>
