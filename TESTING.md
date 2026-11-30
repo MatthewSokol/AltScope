@@ -36,7 +36,7 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 </details>
 
 <details open>
-<summary><b>2.1 Stage 2: smoke (<code>_forever_</code>)</b> · 7 / 7</summary>
+<summary><b>2.1 Stage 2: smoke (<code>_forever_</code>)</b> · 7 / 8</summary>
 
 - [x] 2.1.1 `<env> snapshot pre-smoke` `auto executed · game closed` — snapshot pre-beta1
 - [x] 2.1.2 Clean install: `<env> profile clean --addon AltScope --addon !BugGrabber`; full restart; log in: no Lua errors, self-tests pass (`smoke-selftest`) `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
@@ -44,6 +44,7 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 - [x] 2.1.4 Without dev addons: `<env> profile disable !Mechanic Mechanic`; log in; no errors `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
 - [x] 2.1.5 With no other addons: `<env> profile only AltScope !BugGrabber BugSack`; log in; `/altscope status` shows every adapter "not loaded", no errors `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
 - [x] 2.1.6 Upgrade: `<env> profile upgrade --addon AltScope --from v<last release>`; the mode and known characters are kept (skip before the first release) — n/a: first release
+- [ ] 2.1.6.a Bare command and help: `/altscope` prints the status and one line pointing at help; `/as help` and `/as ?` list the commands; `/as wibble` prints one "Unknown command" line (`sm-help`) `auto validated`
 - [x] 2.1.7 `<env> restore --client _forever_` `auto executed · after the user says the pass is done` — restored after the zip pass
 
 </details>

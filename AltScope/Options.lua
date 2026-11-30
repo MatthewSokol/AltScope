@@ -165,33 +165,44 @@ local HELP = {
     "/altscope settings - open the settings window (also: options)",
     "/altscope log off||basic||verbose - chat logging",
     "/altscope test - run the self-tests",
+    "/altscope help - this list (also: ?)",
     "/as and /ascope work too, for example /as settings",
 }
+
+-- The slash command. `out` receives each line (default: chat); the self-tests pass their own to check
+-- the bare command, help and an unknown word without printing anything.
+function ns.HandleSlash(msg, out)
+    local say = out or ns.Print
+    local cmd, arg = (msg or ""):lower():match("^%s*(%S*)%s*(%S*)")
+    if cmd == "" then -- bare: a status check, then where the commands are
+        for _, l in ipairs(StatusLines(true)) do say(l) end
+        say("/altscope help lists the commands; /altscope settings opens the settings.")
+    elseif cmd == "help" or cmd == "?" then
+        for _, l in ipairs(HELP) do say(l) end
+        if not out then ns.JournalOnce("sm-help", true) end
+    elseif cmd == "mode" then
+        if not ChooseMode(arg) then say("Modes: none, ruleset, faction") end
+    elseif cmd == "none" or cmd == "ruleset" or cmd == "faction" then
+        ChooseMode(cmd)
+    elseif cmd == "status" then
+        for _, l in ipairs(StatusLines(true)) do say(l) end
+    elseif cmd == "addons" then
+        say("Supported addons:")
+        for _, l in ipairs(ns.SupportedLines()) do (out or print)("  " .. l) end
+        if not out then ns.JournalOnce("acc-supported", true, #ns.SupportedLines() .. " addons") end
+    elseif cmd == "settings" or cmd == "options" or cmd == "config" then
+        ns.OpenOptions()
+    elseif cmd == "log" then
+        if ns.SetChatLevel(arg) then say("Chat logging: " .. arg)
+        else say("Chat logging is " .. ns.ChatLevel() .. ". Choose off, basic or verbose.") end
+    elseif cmd == "test" then
+        if ns.RunTests then ns.RunTests() end
+    else
+        say(("Unknown command '%s': /altscope help lists them."):format(cmd))
+    end
+end
 
 SLASH_ALTSCOPE1 = "/altscope"
 SLASH_ALTSCOPE2 = "/ascope"
 SLASH_ALTSCOPE3 = "/as"
-SlashCmdList.ALTSCOPE = function(msg)
-    local cmd, arg = (msg or ""):lower():match("^%s*(%S*)%s*(%S*)")
-    if cmd == "mode" then
-        if not ChooseMode(arg) then ns.Print("Modes: none, ruleset, faction") end
-    elseif cmd == "none" or cmd == "ruleset" or cmd == "faction" then
-        ChooseMode(cmd)
-    elseif cmd == "status" then
-        for _, l in ipairs(StatusLines(true)) do ns.Print(l) end
-    elseif cmd == "addons" then
-        ns.Print("Supported addons:")
-        for _, l in ipairs(ns.SupportedLines()) do print("  " .. l) end
-        ns.JournalOnce("acc-supported", true, #ns.SupportedLines() .. " addons")
-    elseif cmd == "settings" or cmd == "options" or cmd == "config" then
-        ns.OpenOptions()
-    elseif cmd == "log" then
-        if ns.SetChatLevel(arg) then ns.Print("Chat logging: " .. arg)
-        else ns.Print("Chat logging is " .. ns.ChatLevel() .. ". Choose off, basic or verbose.") end
-    elseif cmd == "test" then
-        if ns.RunTests then ns.RunTests() end
-    else
-        for _, l in ipairs(StatusLines(true)) do ns.Print(l) end
-        for _, l in ipairs(HELP) do ns.Print(l) end
-    end
-end
+SlashCmdList.ALTSCOPE = function(msg) ns.HandleSlash(msg) end
