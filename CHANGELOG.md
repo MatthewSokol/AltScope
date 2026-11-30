@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- `/altscope help` (or `?`) lists the commands; an unknown word gets one line pointing at it, and the bare command shows the status with that pointer instead of the full list.
+
 ### Fixed
 - Altoholic's tooltip no longer counts characters of another ruleset or faction that DataStore saved under a blank realm name.
 
