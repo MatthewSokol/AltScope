@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Two more ways to open the settings: an AltScope page under Esc > Options > AddOns, and an entry in the addon compartment by the minimap.
 - `/altscope help` (or `?`) lists the commands; an unknown word gets one line pointing at it, and the bare command shows the status with that pointer instead of the full list.
 
 ### Fixed

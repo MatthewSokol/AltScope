@@ -14,4 +14,5 @@ Core.lua
 Journal.lua
 Adapters.lua
 Options.lua
+Entries.lua
 Tests.lua
