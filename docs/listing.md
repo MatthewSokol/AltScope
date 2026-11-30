@@ -6,6 +6,9 @@ AltScope: Alts You Can Trade With
 ## Summary
 Makes alt gold and item counts in Altoholic, Titan Panel, Bagnon and more include only characters you can trade with: same ruleset and faction.
 
+## Description
+README.md
+
 ## Keywords
 primary: alts
 secondary: gold, item count, PvP, PvE, faction, ruleset
