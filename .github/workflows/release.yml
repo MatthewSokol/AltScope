@@ -10,7 +10,7 @@ on:
   push:
     tags: ["v[0-9]*"]
     branches: ["**"]
-    paths: [".github/workflows/release.yml", "tools/cf-upload.js", "tools/verify-zip.ps1", "tools/changelog-entry.js", "tools/cf-promote.js", ".github/workflows/promote.yml", "package.ps1"]
+    paths: [".github/workflows/release.yml", "tools/cf-upload.js", "tools/verify-zip.ps1", "tools/changelog-entry.js", "tools/cf-promote.js", "tools/release-summary.sh", ".github/workflows/promote.yml", "package.ps1"]
   workflow_dispatch:
     inputs:
       version:
