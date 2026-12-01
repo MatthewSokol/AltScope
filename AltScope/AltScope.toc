@@ -8,6 +8,7 @@
 ## Category: Inventory
 ## IconTexture: Interface\AddOns\AltScope\Media\Icon
 ## X-Website: https://github.com/MatthewSokol/AltScope
+## X-Curse-Project-ID: 1840703
 ## X-License: MIT
 
 Core.lua
