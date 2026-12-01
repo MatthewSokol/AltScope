@@ -14,6 +14,7 @@ ignore:
   - BACKLOG.md
   - TESTING.md
   - package.ps1
+  - RELEASING.md
 
 manual-changelog:
   filename: CHANGELOG.md
