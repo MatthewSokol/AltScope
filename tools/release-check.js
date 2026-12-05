@@ -57,9 +57,13 @@ console.log("Installed copy");
 for (const name of fs.readdirSync(inst)) {
   const p = path.join(inst, name);
   if (!fs.statSync(p).isFile()) continue;
-  // Creation time, not modified time: a zip install keeps the zip's entry times (local time, no zone), which can
-  // land hours in the future and make every save look older than the install.
-  { const st = fs.statSync(p); installedAt = Math.max(installedAt, st.birthtimeMs || st.mtimeMs); }
+  // The newer of creation and modified time, ignoring a modified time in the future: a zip install keeps the zip's
+  // entry times (local time, no zone), which can land hours ahead; a reinstall over existing files keeps their old
+  // creation time on Windows, while its modified time is the install's.
+  {
+    const st = fs.statSync(p);
+    installedAt = Math.max(installedAt, st.birthtimeMs || 0, st.mtimeMs <= Date.now() ? st.mtimeMs : 0);
+  }
   if (argv.includes("--no-match")) continue;
   const r = path.join(repo, name);
   if (!fs.existsSync(r)) console.log(`  note: ${name} is only in the installed copy`);
