@@ -57,7 +57,9 @@ console.log("Installed copy");
 for (const name of fs.readdirSync(inst)) {
   const p = path.join(inst, name);
   if (!fs.statSync(p).isFile()) continue;
-  installedAt = Math.max(installedAt, fs.statSync(p).mtimeMs);
+  // Creation time, not modified time: a zip install keeps the zip's entry times (local time, no zone), which can
+  // land hours in the future and make every save look older than the install.
+  { const st = fs.statSync(p); installedAt = Math.max(installedAt, st.birthtimeMs || st.mtimeMs); }
   if (argv.includes("--no-match")) continue;
   const r = path.join(repo, name);
   if (!fs.existsSync(r)) console.log(`  note: ${name} is only in the installed copy`);
@@ -66,6 +68,7 @@ for (const name of fs.readdirSync(inst)) {
 if (!argv.includes("--no-match")) {
   for (const name of fs.readdirSync(repo)) if (!fs.existsSync(path.join(inst, name))) fail(`${name} isn't installed`);
 }
+installedAt = Math.min(installedAt, Date.now());
 const version = ((fs.readFileSync(path.join(inst, ADDON + ".toc"), "utf8").match(/^## Version:\s*(.+)$/m) || [])[1] || "").trim();
 console.log(`  version ${version || "?"}, installed ${new Date(installedAt).toLocaleString()}`);
 if (!version || version.includes("@project-version@")) fail("the installed .toc has no version");
