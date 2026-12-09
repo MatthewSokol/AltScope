@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-09
+
 ### Changed
 - First full release: the same addon as the 0.1.1 Beta, after a week in Beta with no reported problems.
 
