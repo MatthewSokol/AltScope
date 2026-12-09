@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Changed
+- First full release: the same addon as the 0.1.1 Beta, after a week in Beta with no reported problems.
+
+### Known issues
+- Not yet checked in game: Altoholic's own windows (Summary, character lists) should still list every character; only its tooltip counts are filtered.
+
 ## [0.1.1] - 2026-12-01
 
 ### Fixed

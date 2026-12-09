@@ -78,10 +78,10 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 </details>
 
 <details open>
-<summary><b>2.2.2 Altoholic tooltip: characters saved under a blank realm</b> · 0 / 2</summary>
+<summary><b>2.2.2 Altoholic tooltip: characters saved under a blank realm (0.1.1, released in 1.0.0)</b> · 1 / 2</summary>
 
-- [ ] 2.2.2.1 Log in on a PvE character and hover an item a PvP alt also has (one DataStore saved under a blank realm): Altoholic's count leaves the PvP alt out (`acc-altoholic-chars`) `auto validated`
-- [ ] 2.2.2.2 Altoholic's own windows (Summary, characters list) still list every character
+- [x] 2.2.2.1 Log in on a PvE character and hover an item a PvP alt also has (one DataStore saved under a blank realm): Altoholic's count leaves the PvP alt out (`acc-altoholic-chars`) `auto validated` — proven by the journal (`acc-altoholic-chars`, 9 to 10 characters left out) on several builds, no Lua errors
+- [ ] 2.2.2.2 Altoholic's own windows (Summary, characters list) still list every character — not checked by 1.0.0's day-7 promotion: shipped as a known issue
 
 </details>
 </details>
