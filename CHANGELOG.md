@@ -18,10 +18,12 @@
 ## [0.1.0] - 2026-11-29
 
 ### Added
-- `/as` as a short command, alongside `/altscope` and `/ascope`.
-- Three modes for which alts other addons count: every character, the same ruleset, or the same ruleset and faction (the default) (`/altscope mode`, settings window).
-- Adapters for Altoholic, Titan Gold, Titan Alts, Bagnon/Bagnonium, ArkInventory, Syndicator/Baganator and the ForeverPlus info bar's gold list.
+- **Three modes:** choose which alts other addons count: every character, the same ruleset, or the same ruleset and faction (the default), with `/altscope mode` or the settings window.
+- **Works with your alt addons:** Altoholic, Titan Gold, Titan Alts, Bagnon/Bagnonium, ArkInventory, Syndicator/Baganator and the ForeverPlus info bar's gold list count only the alts in scope.
+- **Grouped Switch Character menu:** ArkInventory's Switch Character menu groups characters by ruleset and faction.
+- **Supported addons list:** the settings window and `/altscope addons` show each supported addon with its icon and whether you have it.
+- **Short command:** `/as` works alongside `/altscope` and `/ascope`.
+
+### Other
 - An icon of its own in the AddOn List and on the addon page.
-- A supported addons list in the settings window and `/altscope addons`, with each addon's icon and whether it's installed.
-- ArkInventory's Switch Character menu groups characters by ruleset and faction.
 
