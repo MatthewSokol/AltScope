@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: AltScope: Alts You Can Trade With
 ## Notes: Makes alt gold and item counts in Altoholic, Titan Panel, Bagnon and more include only characters you can trade with: same ruleset and faction.
-## Author: MatthewSokol
+## Author: ViperXpyro
 ## Version: @project-version@
 ## OptionalDeps: Titan, DataStore, Syndicator, BagBrother, ArkInventory
 ## SavedVariables: AltScopeDB
