@@ -4,6 +4,7 @@
 
 ### Added
 - **Demo tour:** `/altscope demo` walks you through every feature in two minutes, with made-up alts in AltScope's own window (marked DEMO). Nothing is saved and no setting changes while it runs.
+- **What's new popup:** after an update, a small window shows what's new, with a button for the tour; a fresh install gets a welcome instead. `/altscope whatsnew` shows it again.
 
 ## [1.0.0] - 2026-12-09
 

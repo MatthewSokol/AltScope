@@ -4,7 +4,7 @@ A standing checklist, like a CI pipeline: each stage is a gate, and nothing ship
 on the **same build**. Each unit of work adds its own group under 2.2 when it starts, so this always holds
 everything the next release needs tested.
 
-**Waiting since the last release** (1.0.0): **1 change, 2 rows** (under 2.2.31).
+**Waiting since the last release** (1.0.0): **1 change, 6 rows** (under 2.2.31).
 
 **Build under test:** `<commit>` (`git describe --tags`), stamped `<date>`. A fix sends the build back to
 stage 1: restamp it, untick stage 1, the smoke rows and every row the fix touches.
@@ -86,10 +86,14 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 </details>
 
 <details open>
-<summary><b>2.2.31 Demo tour and What's new popup (#31)</b> · 0 / 2</summary>
+<summary><b>2.2.31 Demo tour and What's new popup (#31, #32)</b> · 0 / 6</summary>
 
 - [ ] 2.2.31.1 `[beta]` `/altscope demo`: the tour panel (Back, Next, End tour, `1/5`) and the settings window both show a red DEMO; click Next through all five steps: each prints its "Tour:" lines and the window shows 6 made-up characters (4 PvE, 2 PvP); End tour closes it and prints "back to your own alts" (`acc-demo-tour`) `auto validated`
 - [ ] 2.2.31.2 `[beta]` During the tour nothing is saved: pick another mode in the window's dropdown (the list in chat follows it); pick a chat-logging level and type `/altscope log basic` (both answer "Not in demo mode"); after End tour, `/altscope status` shows your own mode and chat logging unchanged, and `/altscope test` ends with "0 failed"
+- [ ] 2.2.31.3 `[beta]` Upgrade: with your 1.0.0 saved data, install this build and log in: a few seconds later the What's new popup lists 1.1.0's highlights, with Take the tour and Close; Take the tour starts the tour at 1/5; after `/reload` it doesn't show again (`acc-whatsnew`) `auto validated`
+- [ ] 2.2.31.4 `[release]` Clean install: `<env> profile clean --addon AltScope --addon !BugGrabber`, log in: the Welcome popup shows once; Close; `/reload`: no popup (`acc-welcome`) `auto validated`
+- [ ] 2.2.31.5 `[release]` `/altscope whatsnew` shows the popup again and Escape closes it; `/altscope` help lists demo and whatsnew
+- [ ] 2.2.31.6 `[release]` On this dev build `/altscope demo shots` hides both DEMO markers and a second time shows them; the release zip passes verify-zip's "no demo screenshot mode"
 
 </details>
 </details>
