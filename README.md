@@ -31,6 +31,8 @@ Your alt addons add up gold and item counts from every character you have. On Wo
 
 ## How to use it
 
+New here? Type `/altscope demo` for a two-minute tour of every feature.
+
 Install it and log in: it works with the default mode right away. Log in once on each character so AltScope learns its ruleset and faction (it also reads what your other addons already saved).
 
 - `/altscope settings` (or `/altscope options`) opens the settings window: the mode, chat logging, and which supported addons you have.

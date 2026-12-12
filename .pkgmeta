@@ -6,6 +6,7 @@ move-folders:
   AltScope/AltScope: AltScope
 
 ignore:
+  - AltScope/DemoShots.lua
   - tools
   - dist
   - docs

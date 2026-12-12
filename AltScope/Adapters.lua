@@ -183,10 +183,7 @@ A[#A + 1] = {
 -- them all, grouped by ruleset and faction: yours open at the top, each other group folded into
 -- one line that opens its characters on hover. Its own submenus (erase, accounts) stay its own.
 local GROUP_PREFIX = "ALTSCOPE_GROUP_"
-local function ArkRank(g)
-    if g.rs == ns.me.ruleset then return g.faction == ns.me.faction and 1 or 2 end
-    return g.rs == "?" and 4 or 3
-end
+local function ArkRank(g) return ns.GroupRank(g.rs, g.faction, ns.me) end
 local function ArkGroups(AI, loc_id, me)
     local byKey, groups, otherAccounts = {}, {}, false
     for _, tp in AI.spairs(AI.db.player.data, function(a, b) return a < b end) do
@@ -323,6 +320,7 @@ end
 -- Apply each addon's options once per mode (per character for per-character settings), so a
 -- setting you change in that addon afterwards stays until you pick a mode again.
 function ns.ApplyAll(force)
+    if ns.DemoBlocks(true) then return end -- picked up at the next login or mode change
     local mode = ns.Mode()
     local mine = ns.me.name and AltScopeDB.chars[ns.me.name]
     for _, a in ipairs(A) do

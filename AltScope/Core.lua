@@ -38,7 +38,7 @@ function ns.ChatLevel()
     return "off"
 end
 function ns.SetChatLevel(level)
-    if not LOG_LEVEL[level] then return false end
+    if not LOG_LEVEL[level] or ns.DemoBlocks() then return false end
     AltScopeDB.chatLog = level
     return true
 end
@@ -89,13 +89,28 @@ ns.me = {} -- name, ruleset, faction, realm of the character you're playing (set
 function ns.Mode() return (AltScopeDB and AltScopeDB.mode) or "faction" end
 
 -- The one question every adapter asks. Unknown rulesets are left out unless the mode is "none".
-function ns.InScope(ruleset, faction)
-    local mode = ns.Mode()
+-- InScopeFor answers it for any mode and character; the demo asks it about its made-up alts.
+function ns.InScopeFor(mode, me, ruleset, faction)
     if mode == "none" then return true end
-    local mine = ns.me.ruleset or ns.GameRuleset()
+    local mine = me.ruleset or ns.GameRuleset()
     if not ruleset or ruleset ~= mine then return false end
-    if mode == "faction" and faction and faction ~= "" and faction ~= ns.me.faction then return false end
+    if mode == "faction" and faction and faction ~= "" and faction ~= me.faction then return false end
     return true
+end
+function ns.InScope(ruleset, faction) return ns.InScopeFor(ns.Mode(), ns.me, ruleset, faction) end
+
+-- The demo's guard (Demo.lua): while the tour runs, nothing changes a saved setting or another
+-- addon's options. Every such change starts in SetMode, SetChatLevel or ApplyAll, and they ask this.
+function ns.DemoBlocks(quiet)
+    if not ns.demo then return false end
+    if not quiet and not ns.demo.quiet then ns.Print("Not in demo mode. /altscope demo off ends the tour.") end
+    return true
+end
+-- Where a ruleset-and-faction group sorts in a grouped character list (ArkInventory's Switch
+-- Character menu, the demo): yours first, then your ruleset's other faction, other rulesets, unknown.
+function ns.GroupRank(ruleset, faction, me)
+    if ruleset == me.ruleset then return faction == me.faction and 1 or 2 end
+    return ruleset == "?" and 4 or 3
 end
 function ns.SameRuleset(realmA, realmB)
     if ns.Mode() == "none" then return true end
@@ -148,7 +163,7 @@ end
 -- Changing the mode re-applies each addon's own settings (Adapters.lua) and needs a /reload for
 -- the addons that read their realm lists once at load.
 function ns.SetMode(mode)
-    if not ns.MODE_TEXT[mode] then return false end
+    if not ns.MODE_TEXT[mode] or ns.DemoBlocks() then return false end
     AltScopeDB.mode = mode
     if ns.ApplyAll then ns.ApplyAll(true) end
     return true

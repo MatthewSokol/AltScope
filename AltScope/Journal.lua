@@ -10,7 +10,7 @@ local VERSION = (GetMeta and GetMeta(ADDON_NAME, "Version")) or "?"
 
 -- One entry per step and result for this build (the latest, with a count).
 function ns.Journal(step, ok, info)
-    if not AltScopeDB then return end
+    if not AltScopeDB or ns.demo then return end -- the demo writes nothing (Demo.lua journals after it ends)
     AltScopeDB.journal = AltScopeDB.journal or {}
     local j = AltScopeDB.journal
     ok = ok and true or false
@@ -26,7 +26,7 @@ end
 -- For events that can fire on every tooltip: write them once per session.
 local once = {}
 function ns.JournalOnce(step, ok, info)
-    if once[step] then return end
+    if once[step] or ns.demo then return end
     once[step] = true
     ns.Journal(step, ok, info)
 end
