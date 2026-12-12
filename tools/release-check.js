@@ -37,6 +37,8 @@ const STEPS = {
   "acc-ark-switch": { text: "ArkInventory's Switch Character menu was grouped by ruleset and faction" },
   "acc-supported": { text: "The supported addons list was shown (settings window or /altscope addons)", required: true },
   "acc-demo-tour": { text: "The demo tour ran to its last step" },
+  "acc-whatsnew": { text: "The What's new popup showed" },
+  "acc-welcome": { text: "The Welcome popup showed (fresh install)" },
 };
 
 const argv = process.argv.slice(2);

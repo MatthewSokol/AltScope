@@ -174,6 +174,7 @@ f:RegisterEvent("ADDON_LOADED")
 f:RegisterEvent("PLAYER_LOGIN")
 f:SetScript("OnEvent", function(_, event, arg)
     if event == "ADDON_LOADED" and arg == ADDON_NAME then
+        ns.freshInstall = AltScopeDB == nil -- for the Welcome popup (WhatsNew.lua)
         AltScopeDB = AltScopeDB or {}
         AltScopeDB.chars = AltScopeDB.chars or {}
         AltScopeDB.realms = AltScopeDB.realms or {}

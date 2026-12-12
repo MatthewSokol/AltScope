@@ -176,6 +176,7 @@ end
 
 local HELP = {
     "/altscope demo - a two-minute tour of every feature, with made-up alts",
+    "/altscope whatsnew - what's new in this version",
     "/altscope mode none||ruleset||faction - which alts count (or use the settings window)",
     "/altscope status - mode and each adapted addon",
     "/altscope addons - the supported addons (also in the settings window)",
@@ -207,6 +208,8 @@ SlashCmdList.ALTSCOPE = function(msg)
         else ns.Print("Chat logging is " .. ns.ChatLevel() .. ". Choose off, basic or verbose.") end
     elseif cmd == "demo" or cmd == "tour" then
         ns.DemoCommand(arg)
+    elseif cmd == "whatsnew" or cmd == "news" then
+        ns.WhatsNewCommand()
     elseif cmd == "test" then
         if ns.RunTests then ns.RunTests() end
     else
