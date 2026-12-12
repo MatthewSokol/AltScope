@@ -5,6 +5,7 @@
 ### Added
 - **Help command:** `/altscope help` (or `?`) lists the commands; an unknown word gets one line pointing at it, and the bare command shows the status with that pointer instead of the full list.
 - **More ways to open the settings:** an AltScope page under Esc > Options > AddOns, and an entry in the addon compartment by the minimap.
+- **Demo tour:** `/altscope demo` walks you through every feature in two minutes, with made-up alts in AltScope's own window (marked DEMO). Nothing is saved and no setting changes while it runs.
 
 ### Fixed
 - Chat logging: an existing install that showed basic logging (the old dev-build default) keeps it once, saved; fresh installs start at off. A `-beta` version now counts as a dev build.

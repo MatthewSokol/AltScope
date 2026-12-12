@@ -39,6 +39,7 @@ const STEPS = {
   "acc-open-optionspage": { text: "Esc > Options > AddOns > AltScope opened the settings window" },
   "acc-open-compartment": { text: "The addon compartment entry opened the settings window" },
   "acc-supported": { text: "The supported addons list was shown (settings window or /altscope addons)", required: true },
+  "acc-demo-tour": { text: "The demo tour ran to its last step" },
 };
 
 const argv = process.argv.slice(2);
