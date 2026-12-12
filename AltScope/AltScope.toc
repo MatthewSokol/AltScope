@@ -17,6 +17,7 @@ Adapters.lua
 Options.lua
 Entries.lua
 Demo.lua
+WhatsNew.lua
 Tests.lua
 #@do-not-package@
 DemoShots.lua

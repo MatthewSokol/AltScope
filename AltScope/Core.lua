@@ -185,6 +185,7 @@ f:RegisterEvent("PLAYER_LOGIN")
 f:SetScript("OnEvent", function(_, event, arg)
     if event == "ADDON_LOADED" and arg == ADDON_NAME then
         local fresh = AltScopeDB == nil
+        ns.freshInstall = fresh -- for the Welcome popup (WhatsNew.lua)
         AltScopeDB = AltScopeDB or {}
         ns.MigrateChatLevel(AltScopeDB, fresh, ns.IsDevBuild())
         AltScopeDB.chars = AltScopeDB.chars or {}

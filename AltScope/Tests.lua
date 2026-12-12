@@ -46,6 +46,25 @@ function ns.RunTests(quiet)
         check("demo: chat logging unchanged", AltScopeDB.chatLog, savedDB.chatLog)
     end
 
+    -- What's new: the highlights table, and which versions an upgrade shows.
+    local tableOk, prev = true, nil
+    for _, e in ipairs(ns.WhatsNew) do
+        if not tostring(e.v):match("^%d+%.%d+%.%d+$") or (prev and not ns.VersionNewer(prev, e.v)) then tableOk = false end
+        for _, line in ipairs(e) do if #line > 90 then tableOk = false end end
+        prev = e.v
+    end
+    check("whatsnew: versions valid, newest first, short lines", tableOk, true)
+    local meta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+    local tocV = meta and meta("AltScope", "Version") or ""
+    if not ns.IsDevBuild(tocV) and ns.WhatsNew[1] then
+        check("whatsnew: newest not newer than the TOC", ns.VersionNewer(ns.WhatsNew[1].v, tocV), false)
+    end
+    check("whatsnew: newer", ns.VersionNewer("1.10.0", "1.9.2"), true)
+    check("whatsnew: same is not newer", ns.VersionNewer("1.1.0", "v1.1.0-3-gabc1234"), false)
+    local since = ns.WhatsNewSince("0.0.0", ns.WhatsNew[1] and ns.WhatsNew[1].v)
+    check("whatsnew: an upgrade shows the highlights", #since > 0, ns.WhatsNew[1] ~= nil)
+    check("whatsnew: nothing past the running version", #ns.WhatsNewSince("0.0.0", "0.0.1"), 0)
+
     check("client: debugstack", type(debugstack), "function")
     check("client: C_GameRules", type(C_GameRules), "table")
     check("client: game ruleset", ns.GameRuleset() ~= nil, true)
