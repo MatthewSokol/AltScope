@@ -1,9 +1,15 @@
 -- Settings window (/altscope settings) and the slash command.
 local _, ns = ...
 
+-- What the window shows: your real mode, character and alts, or the demo's made-up ones while the
+-- tour runs (Demo.lua). The window reads them only through these three.
+local function CurMode() return ns.demo and ns.demo.mode or ns.Mode() end
+local function CurMe() return ns.demo and ns.demo.me or ns.me end
+local function CurChars() return ns.demo and ns.demo.chars or AltScopeDB.chars end
+
 local function Counts()
     local by, total = {}, 0
-    for _, c in pairs(AltScopeDB.chars) do
+    for _, c in pairs(CurChars()) do
         total = total + 1
         by[c.ruleset] = (by[c.ruleset] or 0) + 1
     end
@@ -49,8 +55,8 @@ end
 
 local function StatusLines(withAdapters)
     local lines = {}
-    lines[#lines + 1] = "Mode: |cffffff00" .. ns.MODE_TEXT[ns.Mode()] .. "|r (you: "
-        .. tostring(ns.me.ruleset) .. ", " .. tostring(ns.me.faction) .. ")"
+    lines[#lines + 1] = "Mode: |cffffff00" .. ns.MODE_TEXT[CurMode()] .. "|r (you: "
+        .. tostring(CurMe().ruleset) .. ", " .. tostring(CurMe().faction) .. ")"
     local total, split = Counts()
     lines[#lines + 1] = "Characters known: " .. total .. (split ~= "" and (" (" .. split .. ")") or "")
     if withAdapters then
@@ -60,6 +66,11 @@ local function StatusLines(withAdapters)
 end
 
 local function ChooseMode(mode)
+    if ns.demo and ns.MODE_TEXT[mode] then -- the tour's own mode, in memory only
+        ns.demo.SetMode(mode)
+        if ns.RefreshOptions then ns.RefreshOptions() end
+        return true
+    end
     if not ns.SetMode(mode) then return false end
     ns.Print("Mode: " .. ns.MODE_TEXT[mode] .. ". Type /reload to apply it everywhere.")
     if ns.RefreshOptions then ns.RefreshOptions() end
@@ -108,6 +119,10 @@ local function BuildPanel()
     local title = f.TitleText or f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     if not f.TitleText then title:SetPoint("TOP", 0, -6) end
     title:SetText("AltScope")
+    -- The DEMO marker: on while the tour runs, so its made-up alts are never taken for yours.
+    local demoMark = f:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    demoMark:SetPoint("TOPRIGHT", -16, -30)
+    demoMark:SetText("|cffff3333DEMO|r")
     if not f.CloseButton then
         local close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
         close:SetPoint("TOPRIGHT", 2, 2)
@@ -121,7 +136,7 @@ local function BuildPanel()
     Label("Which alts the other addons count", -34)
     local modeDD = Dropdown(f, "AltScopeModeDropDown", 0, -50, function() return ns.MODES end,
         function(v) return ns.MODE_TEXT[v] end, function(v) return ns.MODE_HELP[v] end,
-        ns.Mode, ChooseMode)
+        CurMode, ChooseMode)
 
     Label("Chat logging", -88)
     local logDD = Dropdown(f, "AltScopeLogDropDown", 0, -104, function()
@@ -138,7 +153,8 @@ local function BuildPanel()
     status:SetSpacing(3)
 
     function ns.RefreshOptions()
-        if modeDD then UIDropDownMenu_SetText(modeDD, ns.MODE_TEXT[ns.Mode()]) end
+        demoMark:SetShown(ns.demo ~= nil and not ns.demoShots)
+        if modeDD then UIDropDownMenu_SetText(modeDD, ns.MODE_TEXT[CurMode()]) end
         if logDD then UIDropDownMenu_SetText(logDD, ns.ChatLevel():sub(1, 1):upper() .. ns.ChatLevel():sub(2)) end
         status:SetText(table.concat(StatusLines(), "\n") .. "\nA mode change takes effect after /reload.\n\n"
             .. "|cffffd100Supported addons|r\n" .. table.concat(ns.SupportedLines(), "\n"))
@@ -159,6 +175,7 @@ function ns.OpenOptions()
 end
 
 local HELP = {
+    "/altscope demo - a two-minute tour of every feature, with made-up alts",
     "/altscope mode none||ruleset||faction - which alts count (or use the settings window)",
     "/altscope status - mode and each adapted addon",
     "/altscope addons - the supported addons (also in the settings window)",
@@ -188,6 +205,8 @@ SlashCmdList.ALTSCOPE = function(msg)
     elseif cmd == "log" then
         if ns.SetChatLevel(arg) then ns.Print("Chat logging: " .. arg)
         else ns.Print("Chat logging is " .. ns.ChatLevel() .. ". Choose off, basic or verbose.") end
+    elseif cmd == "demo" or cmd == "tour" then
+        ns.DemoCommand(arg)
     elseif cmd == "test" then
         if ns.RunTests then ns.RunTests() end
     else

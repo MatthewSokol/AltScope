@@ -15,4 +15,8 @@ Core.lua
 Journal.lua
 Adapters.lua
 Options.lua
+Demo.lua
 Tests.lua
+#@do-not-package@
+DemoShots.lua
+#@end-do-not-package@

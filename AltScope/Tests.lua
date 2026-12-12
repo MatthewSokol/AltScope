@@ -31,6 +31,21 @@ function ns.RunTests(quiet)
     check("none: other", ns.InScope("PvP", "Alliance"), true)
     ns.Mode, ns.me = savedMode, savedMe
 
+    -- The demo: its made-up alts go through the real rule, and its guard refuses saved settings.
+    local d = ns.DemoData()
+    check("demo: faction mode counts 3", (ns.DemoCount(d, "faction")), 3)
+    check("demo: ruleset mode counts 4", (ns.DemoCount(d, "ruleset")), 4)
+    check("demo: every character counts 6", (ns.DemoCount(d, "none")), 6)
+    local savedDemo, savedDB = ns.demo, AltScopeDB and { mode = AltScopeDB.mode, chatLog = AltScopeDB.chatLog }
+    ns.demo = { quiet = true }
+    check("demo: guard refuses a mode change", ns.SetMode(ns.Mode() == "none" and "faction" or "none"), false)
+    check("demo: guard refuses chat logging", ns.SetChatLevel(ns.ChatLevel() == "off" and "basic" or "off"), false)
+    ns.demo = savedDemo
+    if savedDB then
+        check("demo: mode unchanged", AltScopeDB.mode, savedDB.mode)
+        check("demo: chat logging unchanged", AltScopeDB.chatLog, savedDB.chatLog)
+    end
+
     check("client: debugstack", type(debugstack), "function")
     check("client: C_GameRules", type(C_GameRules), "table")
     check("client: game ruleset", ns.GameRuleset() ~= nil, true)
