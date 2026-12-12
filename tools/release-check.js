@@ -36,6 +36,7 @@ const STEPS = {
   "acc-ark-filter": { text: "ArkInventory treated an other-ruleset realm as not connected" },
   "acc-ark-switch": { text: "ArkInventory's Switch Character menu was grouped by ruleset and faction" },
   "acc-supported": { text: "The supported addons list was shown (settings window or /altscope addons)", required: true },
+  "acc-demo-tour": { text: "The demo tour ran to its last step" },
 };
 
 const argv = process.argv.slice(2);

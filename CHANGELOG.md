@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- **Demo tour:** `/altscope demo` walks you through every feature in two minutes, with made-up alts in AltScope's own window (marked DEMO). Nothing is saved and no setting changes while it runs.
+
 ## [1.0.0] - 2026-12-09
 
 ### Changed

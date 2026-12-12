@@ -4,7 +4,7 @@ A standing checklist, like a CI pipeline: each stage is a gate, and nothing ship
 on the **same build**. Each unit of work adds its own group under 2.2 when it starts, so this always holds
 everything the next release needs tested.
 
-**Waiting since the last release** (none yet: the first will be 0.1.0): **1 change, 20 rows** (under 2.2).
+**Waiting since the last release** (1.0.0): **1 change, 2 rows** (under 2.2.3).
 
 **Build under test:** `<commit>` (`git describe --tags`), stamped `<date>`. A fix sends the build back to
 stage 1: restamp it, untick stage 1, the smoke rows and every row the fix touches.
@@ -82,6 +82,14 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 
 - [x] 2.2.2.1 Log in on a PvE character and hover an item a PvP alt also has (one DataStore saved under a blank realm): Altoholic's count leaves the PvP alt out (`acc-altoholic-chars`) `auto validated` — proven by the journal (`acc-altoholic-chars`, 9 to 10 characters left out) on several builds, no Lua errors
 - [ ] 2.2.2.2 Altoholic's own windows (Summary, characters list) still list every character — not checked by 1.0.0's day-7 promotion: shipped as a known issue
+
+</details>
+
+<details open>
+<summary><b>2.2.3 Demo tour and What's new popup (#30)</b> · 0 / 2</summary>
+
+- [ ] 2.2.3.1 `[beta]` `/altscope demo`: the tour panel (Back, Next, End tour, `1/5`) and the settings window both show a red DEMO; click Next through all five steps: each prints its "Tour:" lines and the window shows 6 made-up characters (4 PvE, 2 PvP); End tour closes it and prints "back to your own alts" (`acc-demo-tour`) `auto validated`
+- [ ] 2.2.3.2 `[beta]` During the tour nothing is saved: pick another mode in the window's dropdown (the list in chat follows it); pick a chat-logging level and type `/altscope log basic` (both answer "Not in demo mode"); after End tour, `/altscope status` shows your own mode and chat logging unchanged, and `/altscope test` ends with "0 failed"
 
 </details>
 </details>
