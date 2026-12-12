@@ -84,73 +84,84 @@ local function ShowGroups()
     end
 end
 
+-- Each step: its 1-3 lines (shown in the panel and in chat), then what it prints in chat (show).
 local STEPS = {
-    { key = "scope", title = "Only tradeable alts count", run = function()
-        Say("These are made-up alts. You're Demo Paladin, on a PvE realm, Alliance.")
-        ShowRoster()
-        Say("Green ones are those you can mail or trade with. Titan Gold, Altoholic, Bagnon and the others count only those.")
-    end },
-    { key = "modes", title = "Three modes", run = function()
-        Say("Pick another choice in the window's \"Which alts the other addons count\" dropdown: the list follows it.")
-        ShowRoster()
-        Say("For real, a mode change takes effect after /reload. In the tour nothing is saved.")
-    end },
-    { key = "addons", title = "Works with your alt addons", run = function()
-        Say("\"Supported addons\" in the window is real: green with a check when you have the addon and AltScope adapted it, gray when you don't have it.")
-        Say("/altscope addons prints the same list in chat; /altscope status shows each one's state.")
-    end },
-    { key = "switch", title = "Grouped Switch Character menu", run = function()
-        Say("In ArkInventory's bag window, Switch Character lists every character, grouped like this:")
-        ShowGroups()
-        Say("Your own group is open at the top; each other group opens on hover. (ArkInventory only: open it there to see yours.)")
-    end },
-    { key = "start", title = "Your turn", run = function()
-        Say("That's the tour. AltScope already works with the default mode: same ruleset and faction.")
-        Say("To change it, type /altscope settings, pick a mode, then /reload. Replay the tour any time: /altscope demo.")
-    end },
+    { key = "scope", title = "Only tradeable alts count", show = ShowRoster, lines = {
+        "These are made-up alts. You're Demo Paladin: PvE realm, Alliance.",
+        "Green ones in chat are those you can mail or trade with.",
+        "Titan Gold, Altoholic, Bagnon and the others count only those." } },
+    { key = "modes", title = "Three modes", show = ShowRoster, lines = {
+        "Pick another choice in the \"Which alts the other addons count\" dropdown.",
+        "The list in chat follows it.",
+        "For real, a mode change takes effect after /reload. Here nothing is saved." } },
+    { key = "addons", title = "Works with your alt addons", lines = {
+        "\"Supported addons\" in the window is real: your own addons.",
+        "Green with a check: you have it and AltScope adapted it. Gray: you don't.",
+        "/altscope addons prints the same list in chat." } },
+    { key = "switch", title = "Grouped Switch Character menu", show = ShowGroups, lines = {
+        "ArkInventory's Switch Character menu lists every character, grouped by ruleset and faction.",
+        "Your own group is open at the top; each other group opens on hover.",
+        "Chat shows the made-up alts grouped that way. In ArkInventory, open the menu to see yours." } },
+    { key = "start", title = "Your turn", lines = {
+        "That's the tour. AltScope already works with the default: same ruleset and faction.",
+        "To change it: /altscope settings, pick a mode, then /reload.",
+        "Replay the tour any time: /altscope demo." } },
 }
 ns.DEMO_STEPS = STEPS
 
+-- The tour panel (wow-mod-dev demo.md section 2): the settings window's frame style, beside its
+-- right edge and moving with it (top center when it isn't open), draggable anywhere.
 local panel, step, openedWindow, farthest
 local function BuildPanel()
-    local f = CreateFrame("Frame", "AltScopeTour", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
-    f:SetSize(340, 104)
-    f:SetPoint("BOTTOM", 0, 150)
+    local ok, f = pcall(CreateFrame, "Frame", "AltScopeTour", UIParent, "BasicFrameTemplateWithInset")
+    if not ok then f = CreateFrame("Frame", "AltScopeTour", UIParent) end
+    f:SetWidth(300)
     f:SetFrameStrata("DIALOG")
-    if f.SetBackdrop then
-        f:SetBackdrop({ bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-            edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border", tile = true, tileSize = 32,
-            edgeSize = 24, insets = { left = 6, right = 6, top = 6, bottom = 6 } })
-    end
     f:EnableMouse(true)
     f:SetMovable(true)
     f:RegisterForDrag("LeftButton")
-    f:SetScript("OnDragStart", f.StartMoving)
+    f:SetScript("OnDragStart", function() f.dragged = true; f:StartMoving() end)
     f:SetScript("OnDragStop", f.StopMovingOrSizing)
-    local title = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    title:SetPoint("TOPLEFT", 16, -14)
+    if f.CloseButton then f.CloseButton:SetScript("OnClick", function() ns.DemoEnd() end) end
+    local title = f.TitleText or f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    if not f.TitleText then title:SetPoint("TOP", 0, -6) end
     title:SetText("AltScope tour")
     f.mark = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    f.mark:SetPoint("LEFT", title, "RIGHT", 8, 0)
+    f.mark:SetPoint("TOPLEFT", 14, -30)
     f.mark:SetText("|cffff3333DEMO|r")
     f.count = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    f.count:SetPoint("TOPRIGHT", -16, -15)
-    f.heading = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    f.heading:SetPoint("TOPLEFT", 16, -38)
-    f.heading:SetWidth(308)
+    f.count:SetPoint("TOPRIGHT", -14, -31)
+    f.heading = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    f.heading:SetPoint("TOPLEFT", 14, -50)
+    f.heading:SetWidth(272)
     f.heading:SetJustifyH("LEFT")
+    f.text = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    f.text:SetPoint("TOPLEFT", f.heading, "BOTTOMLEFT", 0, -6)
+    f.text:SetWidth(272)
+    f.text:SetJustifyH("LEFT")
+    f.text:SetSpacing(3)
     local function Button(text, x, onClick)
         local b = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-        b:SetSize(96, 22)
-        b:SetPoint("BOTTOMLEFT", x, 14)
+        b:SetSize(86, 22)
+        b:SetPoint("BOTTOMLEFT", x, 12)
         b:SetText(text)
         b:SetScript("OnClick", onClick)
         return b
     end
-    f.back = Button("Back", 16, function() ns.DemoGo(step - 1) end)
-    f.next = Button("Next", 122, function() ns.DemoGo(step + 1) end)
-    Button("End tour", 228, function() ns.DemoEnd() end)
+    f.back = Button("Back", 12, function() ns.DemoGo(step - 1) end)
+    f.next = Button("Next", 107, function() ns.DemoGo(step + 1) end)
+    Button("End tour", 202, function() ns.DemoEnd() end)
     return f
+end
+
+local function Place()
+    if panel.dragged then return end
+    panel:ClearAllPoints()
+    if AltScopeOptions and AltScopeOptions:IsShown() then
+        panel:SetPoint("TOPLEFT", AltScopeOptions, "TOPRIGHT", 4, 0)
+    else
+        panel:SetPoint("TOP", UIParent, "TOP", 0, -80)
+    end
 end
 
 function ns.DemoGo(i)
@@ -167,16 +178,21 @@ function ns.DemoGo(i)
     end
     step = i
     farthest = math.max(farthest, i)
+    local s = STEPS[i]
+    ns.OpenOptions()
     panel = panel or BuildPanel()
     panel.mark:SetShown(not ns.demoShots)
     panel.count:SetText(i .. "/" .. #STEPS)
-    panel.heading:SetText(STEPS[i].title)
+    panel.heading:SetText(s.title)
+    panel.text:SetText(table.concat(s.lines, "\n"))
+    panel:SetHeight(50 + panel.heading:GetStringHeight() + 6 + panel.text:GetStringHeight() + 46)
     panel.back:SetEnabled(i > 1)
     panel.next:SetEnabled(i < #STEPS)
+    Place()
     panel:Show()
-    ns.OpenOptions()
-    Say("|cffffffff" .. i .. "/" .. #STEPS .. " " .. STEPS[i].title .. "|r")
-    STEPS[i].run()
+    Say("|cffffffff" .. i .. "/" .. #STEPS .. " " .. s.title .. "|r")
+    for _, line in ipairs(s.lines) do Say(line) end
+    if s.show then s.show() end
 end
 
 function ns.DemoEnd()

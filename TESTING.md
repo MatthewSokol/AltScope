@@ -108,7 +108,7 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 <details open>
 <summary><b>2.2.31 Demo tour and What's new popup (#31)</b> · 0 / 2</summary>
 
-- [ ] 2.2.31.1 `[beta]` `/altscope demo`: the tour panel (Back, Next, End tour, `1/5`) and the settings window both show a red DEMO; click Next through all five steps: each prints its "Tour:" lines and the window shows 6 made-up characters (4 PvE, 2 PvP); End tour closes it and prints "back to your own alts" (`acc-demo-tour`) `auto validated`
+- [ ] 2.2.31.1 `[beta]` `/altscope demo`: the tour panel sits beside the settings window's right edge (it follows the window when you drag it, and can be dragged on its own), shows the step's lines, Back, Next, End tour and `1/5`; both show a red DEMO; click Next through all five steps: each prints its "Tour:" lines and the window shows 6 made-up characters (4 PvE, 2 PvP); End tour closes it and prints "back to your own alts" (`acc-demo-tour`) `auto validated`
 - [ ] 2.2.31.2 `[beta]` During the tour nothing is saved: pick another mode in the window's dropdown (the list in chat follows it); pick a chat-logging level and type `/altscope log basic` (both answer "Not in demo mode"); after End tour, `/altscope status` shows your own mode and chat logging unchanged, and `/altscope test` ends with "0 failed"
 
 </details>
