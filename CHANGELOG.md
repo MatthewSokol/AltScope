@@ -5,6 +5,9 @@
 ### Added
 - **Help command:** `/altscope help` (or `?`) lists the commands; an unknown word gets one line pointing at it, and the bare command shows the status with that pointer instead of the full list.
 
+### Fixed
+- Chat logging: an existing install that showed basic logging (the old dev-build default) keeps it once, saved; fresh installs start at off. A `-beta` version now counts as a dev build.
+
 ## [1.0.0] - 2026-12-09
 
 ### Changed

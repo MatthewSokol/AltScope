@@ -26,11 +26,21 @@ function ns.Print(msg) print("|cff33ff99AltScope|r: " .. msg) end
 local LOG_LEVEL = { off = 0, basic = 1, verbose = 2 }
 ns.LOG_NAMES = { "off", "basic", "verbose" }
 local GetMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+-- Only a clean release version (1.2.0 or v1.2.0) is a release. Anything else is a dev build:
+-- git describe output, a bare hash, candidate/..., dev, a -beta suffix, "" or @project-version@.
 function ns.IsDevBuild(v)
-    if v == nil then v = (GetMeta and GetMeta(ADDON_NAME, "Version")) or "" end
-    return v == "" or v == "dev" or v:find("@project%-version@") ~= nil or v:find("%-g%x+") ~= nil
-        or v:find("dirty", 1, true) ~= nil or v:match("^%x%x%x%x%x%x%x+$") ~= nil
-        or v:find("^candidate/") ~= nil
+    if v == nil then
+        if GetMeta and GetMeta(ADDON_NAME, "X-Dev-Build") then return true end
+        v = (GetMeta and GetMeta(ADDON_NAME, "Version")) or ""
+    end
+    return v:match("^v?%d+%.%d+%.%d+$") == nil
+end
+-- Once: an existing dev install that showed basic under the old dev-build default, with no saved
+-- choice, keeps basic. A fresh install (no saved data at load) starts at off. Never runs again.
+function ns.MigrateChatLevel(db, fresh, dev)
+    if db.chatLogMigrated then return end
+    if not fresh and db.chatLog == nil and dev then db.chatLog = "basic" end
+    db.chatLogMigrated = true
 end
 function ns.ChatLevel()
     local v = AltScopeDB and AltScopeDB.chatLog
@@ -159,7 +169,9 @@ f:RegisterEvent("ADDON_LOADED")
 f:RegisterEvent("PLAYER_LOGIN")
 f:SetScript("OnEvent", function(_, event, arg)
     if event == "ADDON_LOADED" and arg == ADDON_NAME then
+        local fresh = AltScopeDB == nil
         AltScopeDB = AltScopeDB or {}
+        ns.MigrateChatLevel(AltScopeDB, fresh, ns.IsDevBuild())
         AltScopeDB.chars = AltScopeDB.chars or {}
         AltScopeDB.realms = AltScopeDB.realms or {}
         AltScopeDB.applied = AltScopeDB.applied or {}
