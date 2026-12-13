@@ -203,7 +203,9 @@ function ns.DemoEnd()
         if openedWindow then AltScopeOptions:Hide() else ns.RefreshOptions() end
     end
     Say("Tour ended: back to your own alts and settings.")
-    ns.Journal("acc-demo-tour", farthest == #STEPS, farthest .. "/" .. #STEPS .. " steps")
+    -- Only a finished tour proves the step: ending early (or jumping between scenarios) is the player's
+    -- choice, not a failure, so it writes nothing.
+    if farthest == #STEPS then ns.Journal("acc-demo-tour", true, #STEPS .. "/" .. #STEPS .. " steps") end
 end
 
 -- /altscope demo [next|back|off|list|<scenario>|shots]
