@@ -27,6 +27,14 @@ Pipeline: `.devroutine/pipeline.json`, run with the dev-routine skill.
 | `switch` | the alts grouped the way ArkInventory's Switch Character menu shows them (explained, not opened) | chat |
 | `start` | how to start for real, how to replay | - |
 
+Listing screenshots: `settings.png` is staged (`/as demo addons`, then `/as demo shots`); `addons.png` is plain `/as addons` on any character. The other three show other addons' own frames, which the demo can't feed made-up alts into (adapter rules), so they're **real play** with every character and realm name hidden (wow-mod-dev demo.md §5 exception):
+
+| Screenshot | Real play: how to take it |
+|---|---|
+| `gold-before.png` | `/as mode none`, `/reload`, hover the ForeverPlus info bar's gold on a character whose account has alts on both rulesets and factions; blur the names |
+| `gold-after.png` | same character, `/as mode faction`, `/reload`, hover the info bar's gold again; blur the names |
+| `switch-character.png` | ArkInventory bag window, Switch Character button, with alts on at least two ruleset/faction groups; blur the names |
+
 ## Testing
 
 - `TESTING.md` is the standing next-release checklist: when a unit of work starts, add its group under 2.2 (`2.2.n <title> (#PR)`), keep the "Waiting since the last release" count current, and queue its playable rows in Mod Todo (`node ~/code/ModTodo/tools/checklists.js --addon AltScope`).
