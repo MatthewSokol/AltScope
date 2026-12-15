@@ -17,17 +17,31 @@ Your alt addons add up gold and item counts from every character you have. On Wo
 
 ## Screenshots
 
-![Without AltScope](docs/screenshots/gold-before.png) ![With AltScope](docs/screenshots/gold-after.png)
-*Without AltScope the gold list counts every character, PvP and both factions; with it, only the ones you can trade with.*
+The first three come from the demo tour (`/as demo`), with made-up alts.
 
-![ArkInventory's Switch Character menu](docs/screenshots/switch-character.png)
-*ArkInventory's Switch Character menu, grouped by ruleset and faction.*
+![Only tradeable alts count](docs/screenshots/demo-scope.png)
+*The default mode, same ruleset and faction: of six alts, your alt addons count the three you can trade with, 2,405g instead of 6,945g.*
+
+![Same ruleset](docs/screenshots/demo-modes.png)
+*Pick "Same ruleset" and the other faction counts too: four alts, 4,505g.*
+
+![Grouped by ruleset and faction](docs/screenshots/demo-switch.png)
+*The same alts grouped by ruleset and faction, the way ArkInventory's Switch Character menu shows them.*
 
 ![The settings window](docs/screenshots/settings.png)
 *The settings window: the mode, chat logging and the supported addons.*
 
 ![The supported addons in chat](docs/screenshots/addons.png)
 *`/as addons` lists each supported addon and whether you have it.*
+
+![Esc > Options > AddOns > AltScope](docs/screenshots/options.png)
+*AltScope's page under Esc > Options > AddOns opens the settings window.*
+
+![The addon compartment](docs/screenshots/compartment.png)
+*AltScope in the addon compartment by the minimap.*
+
+![What's new](docs/screenshots/whats-new.png)
+*After an update, What's new shows the highlights, with a button for the tour.*
 
 ## How to use it
 
