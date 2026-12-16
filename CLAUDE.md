@@ -27,13 +27,17 @@ Pipeline: `.devroutine/pipeline.json`, run with the dev-routine skill.
 | `switch` | the alts grouped the way ArkInventory's Switch Character menu shows them (explained, not opened) | chat |
 | `start` | how to start for real, how to replay | - |
 
-Listing screenshots: `settings.png` is staged (`/as demo addons`, then `/as demo shots`); `addons.png` is plain `/as addons` on any character. The other three show other addons' own frames, which the demo can't feed made-up alts into (adapter rules), so they're **real play** with every character and realm name hidden (wow-mod-dev demo.md §5 exception):
+Listing screenshots (`docs/listing.md` and README): all made-up or name-free, none real play. Take them with `/as demo shots` on (dev builds: hides the DEMO markers), clear chat first (`/run ChatFrame1:Clear()`), and crop out other players' chat, nameplates and unit frames. Each demo image is AltScope's window and tour panel above its chat lines; crop the window above "Supported addons" if one of them shows as not installed.
 
-| Screenshot | Real play: how to take it |
+| Screenshot | How to take it |
 |---|---|
-| `gold-before.png` | `/as mode none`, `/reload`, hover the ForeverPlus info bar's gold on a character whose account has alts on both rulesets and factions; blur the names |
-| `gold-after.png` | same character, `/as mode faction`, `/reload`, hover the info bar's gold again; blur the names |
-| `switch-character.png` | ArkInventory bag window, Switch Character button, with alts on at least two ruleset/faction groups; blur the names |
+| `demo-scope.png` | `/as demo scope`: window, tour panel (1/5) and the chat list of made-up alts (default mode) |
+| `demo-modes.png` | `/as demo modes`, pick "Same ruleset" in the dropdown: window, tour panel (2/5) and the chat list |
+| `demo-switch.png` | `/as demo switch`: window, tour panel (4/5) and the alts grouped in chat |
+| `settings.png` | `/as demo addons`: the settings window with the supported addons |
+| `options.png` | Esc > Options > AddOns > AltScope, with only AltScope enabled (`wow-env profile only AltScope`, then `restore`), so the list shows no other addons |
+| `whats-new.png` | `/as demo off`, then `/as whatsnew` |
+| `addons.png` (README only) | `/as addons` in a cleared chat |
 
 ## Testing
 

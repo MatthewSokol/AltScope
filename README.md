@@ -17,16 +17,16 @@ Your alt addons add up gold and item counts from every character you have. On Wo
 
 ## Screenshots
 
-The first three come from the demo tour (`/as demo`), with made-up alts.
+The first three are from the `/altscope demo` tour, with made-up alts.
 
 ![Only tradeable alts count](docs/screenshots/demo-scope.png)
-*The default mode, same ruleset and faction: of six alts, your alt addons count the three you can trade with, 2,405g instead of 6,945g.*
+*From the `/altscope demo` tour: in the default mode (same ruleset and faction), your alt addons count only the three made-up alts you can trade with, 2,405g instead of 6,945g.*
 
 ![Same ruleset](docs/screenshots/demo-modes.png)
-*Pick "Same ruleset" and the other faction counts too: four alts, 4,505g.*
+*From the `/altscope demo` tour: pick "Same ruleset" and the other faction counts too, four alts and 4,505g.*
 
 ![Grouped by ruleset and faction](docs/screenshots/demo-switch.png)
-*The same alts grouped by ruleset and faction, the way ArkInventory's Switch Character menu shows them.*
+*From the `/altscope demo` tour: the alts grouped by ruleset and faction, the way ArkInventory's Switch Character menu groups yours.*
 
 ![The settings window](docs/screenshots/settings.png)
 *The settings window: the mode, chat logging and the supported addons.*
@@ -36,9 +36,6 @@ The first three come from the demo tour (`/as demo`), with made-up alts.
 
 ![Esc > Options > AddOns > AltScope](docs/screenshots/options.png)
 *AltScope's page under Esc > Options > AddOns opens the settings window.*
-
-![The addon compartment](docs/screenshots/compartment.png)
-*AltScope in the addon compartment by the minimap.*
 
 ![What's new](docs/screenshots/whats-new.png)
 *After an update, What's new shows the highlights, with a button for the tour.*
