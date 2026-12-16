@@ -7,7 +7,8 @@ local ADDON_NAME, ns = ...
 ns.WhatsNew = {
     { v = "1.1.0",
         "New: /altscope demo, a two-minute tour of every feature with made-up alts.",
-        "This popup: what's new after each update, with a button for the tour." },
+        "New: open the settings from Esc > Options > AddOns, or the addon compartment by the minimap.",
+        "New: /altscope help lists every command, and this popup shows what's new after each update." },
 }
 
 local function Parse(v)
