@@ -35,8 +35,8 @@ Listing screenshots (`docs/listing.md` and README): all made-up or name-free, no
 | `demo-modes.png` | `/as demo modes`, pick "Same ruleset" in the dropdown: window, tour panel (2/5) and the chat list |
 | `demo-switch.png` | `/as demo switch`: window, tour panel (4/5) and the alts grouped in chat |
 | `settings.png` | `/as demo addons`: the settings window with the supported addons |
-| `options.png` | Esc > Options > AddOns > AltScope, with only AltScope enabled (`wow-env profile only AltScope`, then `restore`), so the list shows no other addons |
-| `whats-new.png` | `/as demo off`, then `/as whatsnew` |
+| `options.png` (README only) | Esc > Options > AddOns > AltScope, with only AltScope enabled (`wow-env profile only AltScope`, then `restore`), so the list shows no other addons |
+| `whats-new.png` (README only) | `/as demo off`, then `/as whatsnew` |
 | `addons.png` (README only) | `/as addons` in a cleared chat |
 
 ## Testing
