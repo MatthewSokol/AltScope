@@ -11,6 +11,10 @@
 ### Fixed
 - Chat logging: an existing install that showed basic logging (the old dev-build default) keeps it once, saved; fresh installs start at off. A `-beta` version now counts as a dev build.
 
+### Known issues
+- Released without in-game testing of: the full demo tour run and its "nothing is saved" guard, the Welcome popup on a fresh install, `/altscope whatsnew` reopening the popup, the addon compartment entry, and `/altscope help`. The settings page under Esc > Options and the What's new popup after an upgrade were seen working.
+- Still not checked in game: Altoholic's own windows (Summary, character lists) should list every character; only its tooltip counts are filtered.
+
 ## [1.0.0] - 2026-12-09
 
 ### Changed
