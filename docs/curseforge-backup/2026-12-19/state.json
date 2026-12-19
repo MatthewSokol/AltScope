@@ -1,0 +1,35 @@
+{
+  "project": 1840703,
+  "readAt": "2026-12-19T18:52:08.063Z",
+  "source": "author description editor (read only)",
+  "gallery": [
+    {
+      "caption": "With AltScope",
+      "file": "gallery/gold-after-png.png",
+      "url": "https://media.forgecdn.net/attachments/2302/165/gold-after-png.png"
+    },
+    {
+      "caption": "Without AltScope",
+      "file": "gallery/gold-before-png.png",
+      "url": "https://media.forgecdn.net/attachments/2302/166/gold-before-png.png"
+    },
+    {
+      "caption": "ArkInventory: Switch Character, grouped",
+      "file": "gallery/switch-character-png.png",
+      "url": "https://media.forgecdn.net/attachments/2302/168/switch-character-png.png"
+    },
+    {
+      "caption": "Settings window",
+      "file": "gallery/settings-png.png",
+      "url": "https://media.forgecdn.net/attachments/2302/167/settings-png.png"
+    },
+    {
+      "caption": "Supported addons",
+      "file": "gallery/addons-png.png",
+      "url": "https://media.forgecdn.net/attachments/2302/164/addons-png.png"
+    }
+  ],
+  "relations": [],
+  "wikiLink": "https://github.com/MatthewSokol/WaterboyReimagined#readme",
+  "sourceSetting": "The source code is not publicly available"
+}

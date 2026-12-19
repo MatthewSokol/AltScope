@@ -1,0 +1,16 @@
+# CurseForge audit
+
+Every change made to this project's CurseForge pages through the browser: the plan, the backup, the approvals, what was done and the review. Append only; entries are kept at least 2 weeks (wow-mod-seo `references/curseforge-ui.md` §5).
+
+## 2026-12-19: gallery, description and relations
+
+- **Plan:** CurseForge update plan page, rows 2.1.1 to 2.4.2: delete the 5 live gallery images; upload `01 - demo-scope.png` to `04 - settings.png` with their names and descriptions (01 featured); replace the description with `docs/curseforge-description.md` at f78fa81; add 8 optional dependencies; optionally move the project's Source and Issues links off GitHub.
+- **Approved:** all 12 rows ticked; "Proceed with UI driven update" clicked 2026-12-19 18:49 UTC. Every ticked row matched the plan's row hash.
+- **Backup:** `docs/curseforge-backup/2026-12-19/`: the live description from the editor (18:52 UTC), the 5 gallery images at full size with their captions, and `state.json` (no relations; wiki link; source setting).
+- **Done (18:53 to 19:00 UTC), on project id 1840703 only:**
+  - 2.1.1 to 2.1.5: Select All, then "Delete (5)" and its confirmation. The page said "There was an error when deleting the image", but the delete request returned 200 and the server's list was empty; not retried.
+  - 2.2.1 to 2.2.4: uploaded the 4 images one at a time from `CurseForge uploads/AltScope/`, then set each title and description and turned Featured off on 02 to 04. Read back twice from the server: order 01 to 04, the approved titles and descriptions, only 01 featured.
+  - 2.3.1: the description editor got the approved text (byte-identical to the file at f78fa81), saved. After a reload it matches word for word, links unchanged, no GitHub links.
+  - 2.4.1: Default Relations: Altoholic (13402), DataStore (20204), Titan Panel (489), Bagnon (1592), ArkInventory (3651), Syndicator (988370), Baganator (914482), ForeverPlus (1701598), each Optional Dependency, picked by project id and author; saved, and the reloaded page lists all 8. Default relations apply to files uploaded from now on.
+- **Not done:** 2.4.2 skipped and returned for a decision. The project has no Source or Issues link to GitHub (Source says the code isn't public), but its Wiki link points to the Waterboy Reimagined repository's README, not AltScope's.
+- **Validation:** pending: the review page, checked in incognito.
