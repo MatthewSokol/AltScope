@@ -92,6 +92,15 @@ AltScope only changes what other addons count and show. It takes no actions in t
 - **Supported addons list:** the settings window and `/altscope addons` show each supported addon with its icon and whether you have it.
 - **Short command:** `/as` works alongside `/altscope` and `/ascope`.
 
+### In development
+
+Done, not released yet.
+
+- **Help command:** `/altscope help` (or `?`) lists the commands; an unknown word gets one line pointing at it, and the bare command shows the status with that pointer instead of the full list.
+- **More ways to open the settings:** an AltScope page under Esc > Options > AddOns, and an entry in the addon compartment by the minimap.
+- **Demo tour:** `/altscope demo` walks you through every feature in two minutes, with made-up alts in AltScope's own window (marked DEMO). Nothing is saved and no setting changes while it runs.
+- **What's new popup:** after an update, a small window shows what's new, with a button for the tour; a fresh install gets a welcome instead. `/altscope whatsnew` shows it again.
+
 <!-- feature-status:end -->
 
 ## Support
