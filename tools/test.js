@@ -53,5 +53,13 @@ test("every gate step is in TESTING.md", () => {
   assert.deepStrictEqual(missing, []);
 });
 
+// The in-game self-test "whatsnew: ... short lines" checks the same limit, but only at login.
+test("What's new lines are 90 characters or fewer", () => {
+  const src = fs.readFileSync(path.join(root, "AltScope", "WhatsNew.lua"), "utf8");
+  const table = src.slice(src.indexOf("ns.WhatsNew = {"), src.indexOf("\n}", src.indexOf("ns.WhatsNew = {")));
+  const long = [...table.matchAll(/^\s*"((?:[^"\\]|\\.)*)"/gm)].map((m) => m[1]).filter((l) => l.length > 90);
+  assert.deepStrictEqual(long, []);
+});
+
 console.log(failed ? `${failed} failed` : "all passed");
 process.exit(failed ? 1 : 0);
