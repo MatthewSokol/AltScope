@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-19
+
 ### Added
 - **Help command:** `/altscope help` (or `?`) lists the commands; an unknown word gets one line pointing at it, and the bare command shows the status with that pointer instead of the full list.
 - **More ways to open the settings:** an AltScope page under Esc > Options > AddOns, and an entry in the addon compartment by the minimap.
