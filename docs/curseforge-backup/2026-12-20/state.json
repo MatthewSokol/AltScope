@@ -1,0 +1,10 @@
+{
+  "project": 1840703,
+  "read": "2026-12-20T23:32:25Z (General tab), 2026-12-20T23:32:35Z (description editor)",
+  "name": "AltScope: Alts You Can Trade With",
+  "slug": "altscope-alts-you-can-trade-with",
+  "mainCategory": "Bags & Inventory",
+  "additionalCategories": ["Auction & Economy"],
+  "description": "description.md: the editor's text, the same Markdown as docs/curseforge-description.md at f78fa81",
+  "otherFields": "the social and source links are not copied here (they hold an account name); nothing in them changes in this update"
+}
