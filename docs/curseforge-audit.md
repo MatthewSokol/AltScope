@@ -23,3 +23,15 @@ Every change made to this project's CurseForge pages through the browser: the pl
 - **Done (2026-12-20, finished by 18:07 UTC):** sign-in checked first; social link added and General saved ("Changes saved successfully"); source set to GitHub with the repo URL and saved. Read back: social link GitHub (type 13) https://github.com/MatthewSokol/AltScope; source host GitHub, https://github.com/MatthewSokol/AltScope, no automatic packaging.
 - **Not done:** nothing.
 - **Validation:** pending: the validation page, checked in incognito.
+
+## 2026-12-20: base slug (project 1840703)
+
+- **Plan:** "AltScope CurseForge slug change" approval page, rows 1.1 (slug `altscope-alts-you-can-trade-with` -> `altscope`) and 1.2 (the description's Support link to the new address). Why: the slug should be the brand alone (wow-mod-seo 0.10.0), after another author's project took a base slug the user wanted for another mod. `altscope` was free (cfwidget 404, 2026-12-20).
+- **Approved:** in chat, 2026-12-20 23:32 UTC: "Approve both rows".
+- **Backup:** `docs/curseforge-backup/2026-12-20/`: General settings (name, slug, categories) read 23:32:25 UTC and the description from the editor, read 23:32:35 UTC.
+- **Done, on project id 1840703 only:**
+  - 1.1: Slug set to `altscope` on the General tab, saved ("Changes saved successfully"), read back after a reload at 23:33:05 UTC. The Project Page link now points at `/wow/addons/altscope`. The name is unchanged.
+  - 1.2: In the description editor, only the URL in the Support line was replaced, then saved. The first reload (23:33:37 UTC) still showed the old line (a stale read); a reload at 23:34:17 UTC showed the new link, the same 79 lines and a text 24 characters shorter: nothing else changed.
+- **Old URL:** at 23:34 UTC the public site still served the page at the old address and answered 404 at `/wow/addons/altscope` (public pages lag). To be rechecked; the result goes here.
+- **Repo:** TOC `## X-Website`, the README's Support link and `docs/curseforge-description.md` point at the new address (ships with the next build).
+- **Validation:** pending: "AltScope CurseForge slug check" page, checked in incognito.
