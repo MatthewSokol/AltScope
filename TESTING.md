@@ -54,7 +54,7 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 - [x] 2.1.4 `[backlog]` Without dev addons: `<env> profile disable !Mechanic Mechanic`; log in; no errors `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
 - [x] 2.1.5 `[backlog]` With no other addons: `<env> profile only AltScope !BugGrabber BugSack`; log in; `/altscope status` shows every adapter "not loaded", no errors `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
 - [x] 2.1.6 `[beta]` Upgrade: `<env> profile upgrade --addon AltScope --from v<last release>`; the mode and known characters are kept (skip before the first release) — n/a: first release
-- [ ] 2.1.6.a `[backlog]` Bare command and help: `/altscope` prints the status and one line pointing at help; `/as help` and `/as ?` list the commands; `/as wibble` prints one "Unknown command" line (`sm-help`) `auto validated` — 1.1.0 shipped without it (known issue)
+- [ ] 2.1.6.a `[backlog]` `[P3]` Bare command and help: `/altscope` prints the status and one line pointing at help; `/as help` and `/as ?` list the commands; `/as wibble` prints one "Unknown command" line (`sm-help`) `auto validated` — 1.1.0 shipped without it (known issue)
 - [x] 2.1.7 `[backlog]` `<env> restore --client _forever_` `auto executed · after the user says the pass is done` — restored after the zip pass
 
 </details>
@@ -92,28 +92,28 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 <summary><b>2.2.2 Altoholic tooltip: characters saved under a blank realm (0.1.1, released in 1.0.0)</b> · 1 / 2</summary>
 
 - [x] 2.2.2.1 `[beta]` Log in on a PvE character and hover an item a PvP alt also has (one DataStore saved under a blank realm): Altoholic's count leaves the PvP alt out (`acc-altoholic-chars`) `auto validated` — proven by the journal (`acc-altoholic-chars`, 9 to 10 characters left out) on several builds, no Lua errors
-- [ ] 2.2.2.2 `[backlog]` Altoholic's own windows (Summary, characters list) still list every character — not checked by 1.0.0's day-7 promotion: shipped as a known issue — 1.1.0 shipped without it (known issue)
+- [ ] 2.2.2.2 `[backlog]` `[P2]` Altoholic's own windows (Summary, characters list) still list every character — not checked by 1.0.0's day-7 promotion: shipped as a known issue — 1.1.0 shipped without it (known issue)
 
 </details>
 
 <details open>
 <summary><b>2.2.3 More ways to open the settings</b> · 0 / 3</summary>
 
-- [ ] 2.2.3.1 `[backlog]` `/as settings` opens the window (the slash way)
+- [ ] 2.2.3.1 `[backlog]` `[P3]` `/as settings` opens the window (the slash way)
 - [x] 2.2.3.2 `[release]` Esc > Options > AddOns > AltScope shows the AltScope page; its "Open AltScope settings" button closes Options and opens the window (`acc-open-optionspage`) `auto validated` — proven by the journal (`acc-open-optionspage`) on candidate/v1.0.0-24-ge9b69f8, no Lua errors
-- [ ] 2.2.3.3 `[backlog]` The addon compartment (the addon list by the minimap) lists AltScope with its icon; clicking it opens the window (`acc-open-compartment`) `auto validated` — 1.1.0 shipped without it (known issue)
+- [ ] 2.2.3.3 `[backlog]` `[P3]` The addon compartment (the addon list by the minimap) lists AltScope with its icon; clicking it opens the window (`acc-open-compartment`) `auto validated` — 1.1.0 shipped without it (known issue)
 
 </details>
 
 <details open>
 <summary><b>2.2.31 Demo tour and What's new popup (#31, #32)</b> · 0 / 6</summary>
 
-- [ ] 2.2.31.1 `[backlog]` `/altscope demo`: the tour panel sits beside the settings window's right edge (it follows the window when you drag it, and can be dragged on its own), shows the step's lines, Back, Next, End tour and `1/5`; both show a red DEMO; click Next through all five steps: each prints its "Tour:" lines and the window shows 6 made-up characters (4 PvE, 2 PvP); End tour closes it and prints "back to your own alts" (`acc-demo-tour`) `auto validated` — 1.1.0 shipped without it (known issue)
-- [ ] 2.2.31.2 `[backlog]` During the tour nothing is saved: pick another mode in the window's dropdown (the list in chat follows it); pick a chat-logging level and type `/altscope log basic` (both answer "Not in demo mode"); after End tour, `/altscope status` shows your own mode and chat logging unchanged, and `/altscope test` ends with "0 failed" — 1.1.0 shipped without it (known issue)
+- [ ] 2.2.31.1 `[backlog]` `[P2]` `/altscope demo`: the tour panel sits beside the settings window's right edge (it follows the window when you drag it, and can be dragged on its own), shows the step's lines, Back, Next, End tour and `1/5`; both show a red DEMO; click Next through all five steps: each prints its "Tour:" lines and the window shows 6 made-up characters (4 PvE, 2 PvP); End tour closes it and prints "back to your own alts" (`acc-demo-tour`) `auto validated` — 1.1.0 shipped without it (known issue)
+- [ ] 2.2.31.2 `[backlog]` `[P2]` During the tour nothing is saved: pick another mode in the window's dropdown (the list in chat follows it); pick a chat-logging level and type `/altscope log basic` (both answer "Not in demo mode"); after End tour, `/altscope status` shows your own mode and chat logging unchanged, and `/altscope test` ends with "0 failed" — 1.1.0 shipped without it (known issue)
 - [x] 2.2.31.3 `[beta]` Upgrade: with your 1.0.0 saved data, install this build and log in: a few seconds later the What's new popup lists 1.1.0's highlights, with Take the tour and Close; Take the tour starts the tour at 1/5; after `/reload` it doesn't show again (`acc-whatsnew`) `auto validated` — proven by the journal (`acc-whatsnew`) on candidate/v1.0.0-24-ge9b69f8, no Lua errors
-- [ ] 2.2.31.4 `[backlog]` Clean install: `<env> profile clean --addon AltScope --addon !BugGrabber`, log in: the Welcome popup shows once; Close; `/reload`: no popup (`acc-welcome`) `auto validated` — 1.1.0 shipped without it (known issue)
-- [ ] 2.2.31.5 `[backlog]` `/altscope whatsnew` shows the popup again and Escape closes it; `/altscope` help lists demo and whatsnew — 1.1.0 shipped without it (known issue)
-- [ ] 2.2.31.6 `[backlog]` On this dev build `/altscope demo shots` hides both DEMO markers and a second time shows them; the release zip passes verify-zip's "no demo screenshot mode" — 1.1.0 shipped without it (known issue)
+- [ ] 2.2.31.4 `[backlog]` `[P3]` Clean install: `<env> profile clean --addon AltScope --addon !BugGrabber`, log in: the Welcome popup shows once; Close; `/reload`: no popup (`acc-welcome`) `auto validated` — 1.1.0 shipped without it (known issue)
+- [ ] 2.2.31.5 `[backlog]` `[P3]` `/altscope whatsnew` shows the popup again and Escape closes it; `/altscope` help lists demo and whatsnew — 1.1.0 shipped without it (known issue)
+- [ ] 2.2.31.6 `[backlog]` `[P4]` On this dev build `/altscope demo shots` hides both DEMO markers and a second time shows them; the release zip passes verify-zip's "no demo screenshot mode" — 1.1.0 shipped without it (known issue)
 
 </details>
 </details>
@@ -137,7 +137,7 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 - [x] 3.5 `[release]` Release zip: `pipeline.js prep 0.1.0` builds `AltScope-0.1.0.zip` from the candidate in a clean checkout, `tools/verify-zip.ps1` passes, and its files match the zip tested in 3.6 `auto executed · after the merge` `auto validated` — prep 0.1.0 passed; files match the earlier build
 - [x] 3.6 `[backlog]` `<env> profile zip dist\AltScope-0.1.0.zip`; log in once: self-tests pass (including "/as and /ascope are ours alone"), `/as settings` and `/as addons` work, no errors `auto validated` — **Override:** not run on the 0.1.0 build (owner's call: enough testing for 0.1.0; earlier dev builds covered most of it)
 - [x] 3.7 `[backlog]` `<env> restore --client _forever_` `auto executed · after the zip test` — restored
-- [ ] 3.8 `[backlog]` Upload the zip to CurseForge (and Wago, if wanted) with release type **Release**, game version Forever, the CHANGELOG entry as notes, and the listing's name, summary, categories, logo and screenshots
-- [ ] 3.9 `[backlog]` Tag `v0.1.0` on the candidate commit (lightweight) and push it after the upload; add `## X-Curse-Project-ID` / `## X-Wago-ID` to the TOC once the projects exist
+- [ ] 3.8 `[backlog]` `[P5]` Upload the zip to CurseForge (and Wago, if wanted) with release type **Release**, game version Forever, the CHANGELOG entry as notes, and the listing's name, summary, categories, logo and screenshots
+- [ ] 3.9 `[backlog]` `[P5]` Tag `v0.1.0` on the candidate commit (lightweight) and push it after the upload; add `## X-Curse-Project-ID` / `## X-Wago-ID` to the TOC once the projects exist
 
 </details>
