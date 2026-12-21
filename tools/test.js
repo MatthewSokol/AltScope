@@ -71,6 +71,10 @@ test("LagLens calls stay optional and guarded", () => {
     if (f !== "LagLensReports.lua") assert.ok(!/\bLagLens\.|\bLL\./.test(src), f + " calls LagLens directly");
     assert.ok(!/debugprofilestart/.test(src), f + " calls debugprofilestart");
   }
+  // Older .toc files don't list LagLensReports.lua: Adapters.lua must work without it.
+  const adapters = fs.readFileSync(path.join(dir, "Adapters.lua"), "utf8");
+  assert.match(adapters, /^ns\.LagCount = ns\.LagCount or function\(\) end/m);
+  assert.match(adapters, /^ns\.LagMark = ns\.LagMark or function\(\) end/m);
 });
 
 console.log(failed ? `${failed} failed` : "all passed");

@@ -3,6 +3,10 @@
 -- Nothing is copied into their folders, so their updates don't undo this. If an update renames a
 -- function, the hook reports it at login instead of failing quietly.
 local _, ns = ...
+-- LagLensReports.lua is new in 1.1.1: after an in-game update a /reload doesn't load it (the client
+-- keeps the .toc it read at startup), so these do nothing until the next restart.
+ns.LagCount = ns.LagCount or function() end
+ns.LagMark = ns.LagMark or function() end
 
 local IsLoaded = (C_AddOns and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
 
