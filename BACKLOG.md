@@ -4,6 +4,8 @@ Work to pick from. One line per item: `- [ ] **Title:** what and why (source; le
 
 ## Inbox
 
+- [ ] P2 **CurseForge: LagLens as an Optional Dependency** (project 1888231), once #40 is merged: own approval page, backup, audit (wow-mod-seo curseforge-ui).
+
 ## Next
 
 - [ ] **P0 Release 0.1.0:** first public upload, as a full Release. Waiting on: the /as pass on AltScope-0.1.0.zip, the screenshots, and the CurseForge project. Steps: TESTING.md stage 3 (minor)
