@@ -8,6 +8,7 @@ local IsLoaded = (C_AddOns and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
 
 -- The file that called the function we replaced (level 1 is this helper, 2 our wrapper).
 local function CallerIs(...)
+    ns.LagCount("stack-check") -- the costly part of every filtered call, for LagLens
     local s = debugstack and debugstack(3, 1, 0) or ""
     for i = 1, select("#", ...) do
         if s:find((select(i, ...)), 1, true) then return true end
@@ -28,6 +29,7 @@ A[#A + 1] = {
             return false, "DataStore:GetRealmsConnectedWith not found"
         end
         DS.GetRealmsConnectedWith = function(self, realm)
+            ns.LagCount("realm-list")
             local out, seen, left = {}, {}, 0
             for account in pairs(self:GetAccounts()) do
                 for r in pairs(self:GetRealms(account)) do
@@ -49,8 +51,10 @@ A[#A + 1] = {
         DS.GetCharacters = function(self, realm, account)
             local out = origChars(self, realm, account)
             if ns.Mode() == "none" or type(out) ~= "table" then return out end
+            ns.LagCount("stack-check")
             local s = debugstack and debugstack(2, 1, 0) or ""
             if not (s:find("Altoholic", 1, true) and s:find("Tooltip", 1, true)) then return out end
+            ns.LagCount("altoholic-filter")
             local kept, left = {}, 0
             for name, key in pairs(out) do
                 local faction = (self.GetCharacterFaction and self:GetCharacterFaction(key)) or ns.CharFaction(name)
@@ -118,6 +122,7 @@ A[#A + 1] = {
         u.PlayerIter = function(...)
             local it = orig(...)
             if ns.Mode() == "none" or not CallerIs("TitanAlts") then return it end
+            ns.LagCount("titanalts-filter")
             return function()
                 while true do
                     local k, v = it()
@@ -167,6 +172,7 @@ A[#A + 1] = {
             if ns.Mode() == "none" or not CallerIs("itemTooltips", "currencyTooltips", "playerMoney") then
                 return orig(self)
             end
+            ns.LagCount("bagnon-filter")
             local list, left = {}, 0
             for _, o in orig(self) do
                 if BagOwnerInScope(o) then list[#list + 1] = o else left = left + 1 end
@@ -323,6 +329,7 @@ function ns.ApplyAll(force)
     if ns.DemoBlocks(true) then return end -- picked up at the next login or mode change
     local mode = ns.Mode()
     local mine = ns.me.name and AltScopeDB.chars[ns.me.name]
+    if force then ns.LagMark("options set again for every addon") end
     for _, a in ipairs(A) do
         if a.apply and IsLoaded(a.addon) then
             local store = a.perChar and mine or AltScopeDB
