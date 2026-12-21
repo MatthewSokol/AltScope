@@ -115,6 +115,13 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 - [ ] 2.2.31.5 `[backlog]` `/altscope whatsnew` shows the popup again and Escape closes it; `/altscope` help lists demo and whatsnew — 1.1.0 shipped without it (known issue)
 - [ ] 2.2.31.6 `[backlog]` On this dev build `/altscope demo shots` hides both DEMO markers and a second time shows them; the release zip passes verify-zip's "no demo screenshot mode" — 1.1.0 shipped without it (known issue)
 
+<details open>
+<summary><b>2.2.40 LagLens reports (#40)</b> · 0 / 2</summary>
+
+- [ ] 2.2.40.1 `[beta]` With LagLens on, `/reload` (a full restart the first time: new file), hover an item a few times, then `/laglens api`: AltScope is listed with mode, hooked, problems, demo and ruleset, and counts such as `stack-check` and `bagnon-filter`; no Lua errors
+- [ ] 2.2.40.2 `[release]` A few days of play: LagLens's saved data shows no AltScope in `cpu.top`, no watch snapshots triggered by AltScope, and its `watchLog` minutes stay low (Claude reads `LagLens.lua`)
+
+</details>
 </details>
 </details>
 
