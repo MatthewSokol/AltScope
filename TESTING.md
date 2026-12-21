@@ -119,7 +119,7 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 <summary><b>2.2.40 LagLens reports (#40)</b> · 0 / 2</summary>
 
 - [ ] 2.2.40.1 `[beta]` With LagLens on, `/reload` (a full restart the first time: new file), hover an item a few times, then `/laglens api`: AltScope is listed with mode, hooked, problems, demo and ruleset, and counts such as `stack-check` and `bagnon-filter`; no Lua errors
-- [ ] 2.2.40.2 `[release]` A few days of play: LagLens's saved data shows no AltScope in `cpu.top`, no watch snapshots triggered by AltScope, and its `watchLog` minutes stay low (Claude reads `LagLens.lua`)
+- [ ] 2.2.40.2 `[release]` A few days of play, then Claude reads `LagLens.lua`. AltScope's filters run inside Bagnon, Altoholic/DataStore and Titan, so the profiler charges them their cost: judge by AltScope's own counts. In hitch and slow snapshots, AltScope's `stack-check` and `*-filter` counts in `before[].counts` stay small, and no hitch with high `unchargedMs`, or whose `cpu.top` names Bagnon, BagBrother, Altoholic, DataStore or Titan, lines up with a burst of them. Its own frames: no AltScope in `cpu.top`, no watch snapshot triggered by it, low `watchLog` minutes
 
 </details>
 </details>
