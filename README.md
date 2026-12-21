@@ -102,6 +102,8 @@ AltScope only changes what other addons count and show. It takes no actions in t
 
 Report problems and ideas in the comments on [AltScope's CurseForge page](https://www.curseforge.com/wow/addons/altscope-alts-you-can-trade-with/comments). `/altscope status` and `/altscope test` show what to include.
 
+With [LagLens](https://www.curseforge.com/wow/addons/laglens-lag-snapshot-recorder) installed (optional), AltScope adds how often its filters ran and its mode to LagLens's lag snapshots, for debugging. Nothing changes without it.
+
 Chat logging is off by default: `/altscope log basic` (or the settings window's dropdown) shows routine lines in chat.
 
 ## License

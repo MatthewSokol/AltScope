@@ -115,6 +115,13 @@ the row's text was wrong and gets fixed. The gate needs **zero open problems**.
 - [ ] 2.2.31.5 `[backlog]` `/altscope whatsnew` shows the popup again and Escape closes it; `/altscope` help lists demo and whatsnew — 1.1.0 shipped without it (known issue)
 - [ ] 2.2.31.6 `[backlog]` On this dev build `/altscope demo shots` hides both DEMO markers and a second time shows them; the release zip passes verify-zip's "no demo screenshot mode" — 1.1.0 shipped without it (known issue)
 
+<details open>
+<summary><b>2.2.40 LagLens reports (#40)</b> · 0 / 2</summary>
+
+- [ ] 2.2.40.1 `[beta]` With LagLens on, `/reload` (a full restart the first time: new file), hover an item a few times, then `/laglens api`: AltScope is listed with mode, hooked, problems, demo and ruleset, and counts such as `stack-check` and `bagnon-filter`; no Lua errors
+- [ ] 2.2.40.2 `[release]` A few days of play, then this session sends a report to the Perf Tuning session (the build, the play dates, `LagLens.lua`) and ticks the row on its plan. Baseline before #40: AltScope at 0.04 ms per frame at worst, no slow frames. AltScope's filters run inside Bagnon, Altoholic/DataStore and Titan, so the profiler charges them their cost: judge by AltScope's own counts. In hitch and slow snapshots, AltScope's `stack-check` and `*-filter` counts in `before[].counts` stay small, and no hitch with high `unchargedMs`, or whose `cpu.top` names Bagnon, BagBrother, Altoholic, DataStore or Titan, lines up with a burst of them. Its own frames: no AltScope in `cpu.top`, no watch snapshot triggered by it, low `watchLog` minutes
+
+</details>
 </details>
 </details>
 

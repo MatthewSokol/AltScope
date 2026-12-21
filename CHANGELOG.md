@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Works with LagLens, if you have it: its lag snapshots show how often AltScope's filters ran and its mode (`/laglens api`). Nothing changes without LagLens.
+
 ## [1.1.0] - 2026-12-19
 
 ### Added

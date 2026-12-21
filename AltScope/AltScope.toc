@@ -3,7 +3,7 @@
 ## Notes: Makes alt gold and item counts in Altoholic, Titan Panel, Bagnon and more include only characters you can trade with: same ruleset and faction.
 ## Author: ViperXpyro
 ## Version: @project-version@
-## OptionalDeps: Titan, DataStore, Syndicator, BagBrother, ArkInventory
+## OptionalDeps: Titan, DataStore, Syndicator, BagBrother, ArkInventory, LagLens
 ## SavedVariables: AltScopeDB
 ## Category: Inventory
 ## IconTexture: Interface\AddOns\AltScope\Media\Icon
@@ -12,6 +12,7 @@
 ## X-License: MIT
 
 Core.lua
+LagLensReports.lua
 Journal.lua
 Adapters.lua
 Options.lua
